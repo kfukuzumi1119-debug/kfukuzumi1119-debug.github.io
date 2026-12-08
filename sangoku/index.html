@@ -134,6 +134,17 @@ h1 small{display:block;font-size:15px;color:var(--ink);letter-spacing:.3em;margi
 .tabs{display:flex;gap:6px;margin-top:8px}.tabs button{flex:1;padding:8px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:900;font-size:13px}.tabs button.on{background:var(--gold);color:#2a1405}
 .ttl{font-size:13px;padding:6px 10px;border-bottom:1px dashed var(--line)}.ttl.no{opacity:.35}.ttl small{display:block;color:var(--sub);font-size:11px}
 .read{font-size:13px;line-height:1.9;color:#e4d6c0}.read h3{color:var(--gold);font-size:15px;margin:14px 0 4px}
+#modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;justify-content:center}
+#modal .mbox{width:100%;max-width:480px;max-height:86svh;overflow-y:auto;background:#1f1612;border:1px solid var(--gold);border-bottom:0;border-radius:16px 16px 0 0;padding:14px 14px 24px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.mh{font-family:var(--min);color:var(--gold);font-size:17px;margin:12px 0 6px}
+.mm{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.mm .k{flex:none;width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--min);font-size:22px;color:#fff;background:linear-gradient(160deg,var(--fc),#1a120e);border:1.5px solid var(--rc)}
+.mm small{display:block;color:var(--sub);font-size:11px}
+.kz{padding:7px 10px;border-radius:10px;margin-top:6px;font-size:13px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.kz.on{border-color:var(--gold);background:rgba(232,196,106,.1)}
+.kz b{color:var(--gold)}.kz small{display:block;color:var(--sub);font-size:11px;margin-top:2px}
+.kz .have{color:#7dffae}.kz .miss{color:#8a7d6c}
 footer{text-align:center;font-size:11px;color:var(--sub);padding:16px}footer a{color:var(--sub)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(0,0,0,.85);padding:8px 16px;border-radius:999px;font-size:13px;z-index:60;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.card.glow-SSR .b,.card.glow-UR .b,.cmd.ult,.press{animation:none}}
@@ -146,13 +157,14 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:16px}footer a{c
 <div class="wrap" id="app"></div>
 <footer><a href="https://hibitool.com/">日々のツール（hibitool.com）</a></footer>
 <div class="toast" id="toast"></div>
+<div id="modal" hidden><div class="mbox" id="mbox"></div></div>
 <script>
 "use strict";
 /* ============ 基本 ============ */
 const $ = id => document.getElementById(id);
 const KEY = "sangoku-dopa";
 let RND = Math.random;
-const TUNE = Object.assign({ g: 1.46, bh: 1.45, ba: 1.12, ev: 0.75, fh: 1.25, uh: 0.5, ua: 0.7 }, Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => ["g", "bh", "ba", "ev", "fh", "uh", "ua"].includes(k)).map(([k, v]) => [k, +v])));
+const TUNE = Object.assign({ g: 1.48, bh: 1.45, ba: 1.12, ev: 0.75, fh: 1.25, uh: 0.5, ua: 0.7 }, Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => ["g", "bh", "ba", "ev", "fh", "uh", "ua"].includes(k)).map(([k, v]) => [k, +v])));
 const rnd = () => RND();
 const ri = (a, b) => a + Math.floor(rnd() * (b - a + 1));
 const pick = a => a[Math.floor(rnd() * a.length)];
@@ -271,6 +283,7 @@ const ITEMS = {
    [名前, 顔ぶれ, 何人そろえば発動, 説明, 効果]。主将が顔ぶれに入っているときだけ発動 */
 const EVOBASE = { "鬼神呂布": "呂布", "魏武帝": "曹操", "昭烈帝": "劉備", "関聖帝君": "関羽", "臥龍": "諸葛亮", "常勝将軍": "趙雲", "呉大帝": "孫権", "黄天の使徒": "黄巾兵" };
 const baseName = n => EVOBASE[n] || n;
+const SUBMAX = 3; // 副将の最大人数
 const COMBOS = [
  ["桃園の誓い", ["劉備", "関羽", "張飛"], 3, "武力・統率+30%・連携+15%", e => { e.atk *= 1.3; e.def *= 1.3; e.combo += .15; }],
  ["義兄弟", ["劉備", "関羽", "張飛"], 2, "武力・統率+12%（3人そろうと桃園の誓い）", e => { e.atk *= 1.12; e.def *= 1.12; }],
@@ -311,7 +324,7 @@ function activeCombos(main, subs, items) {
 // この副将を迎えると新しく発動する絆
 function newCombosWith(sub) {
   const before = activeCombos(R.h.name, R.subs, R.items).map(c => c[0]);
-  const subs = R.subs.length >= 2 ? [R.subs[1], { name: sub }] : [...R.subs, { name: sub }];
+  const subs = R.subs.length >= SUBMAX ? [...R.subs.slice(1), { name: sub }] : [...R.subs, { name: sub }];
   return activeCombos(R.h.name, subs, R.items).filter(c => !before.includes(c[0]));
 }
 // 主将の絆の相手（ガチャで見せる）
@@ -410,7 +423,7 @@ function evolve() {
 }
 
 /* ============ 分かれ道 ============ */
-const NODE = { battle: ["戦", "合戦", "ふつうの敵と戦う。勝てば褒美を選べる"], elite: ["精", "精鋭", "手ごわい敵。勝てば名品が手に入る"], treasure: ["宝", "宝物庫", "名品を3つから1つ選ぶ"], recruit: ["仲", "人材登用", "副将を3人から1人選ぶ（最大2人）"], rest: ["休", "陣営で休む", "体力を50%回復、または修行を1回"], event: ["事", "事件", "何かが起きる。選択しだい"] };
+const NODE = { battle: ["戦", "合戦", "ふつうの敵と戦う。勝てば褒美を選べる"], elite: ["精", "精鋭", "手ごわい敵。勝てば名品が手に入る"], treasure: ["宝", "宝物庫", "名品を3つから1つ選ぶ"], recruit: ["仲", "人材登用", "副将を3人から1人選ぶ（最大3人）"], rest: ["休", "陣営で休む", "体力を50%回復、または修行を1回"], event: ["事", "事件", "何かが起きる。選択しだい"] };
 function nodeOpts() {
   const pool = ["battle", "battle", "battle", "elite", "elite", "treasure", "recruit", "recruit", "rest", "rest", "event", "event", "event"];
   const a = []; while (a.length < 3) { const n = pick(pool); if (!a.includes(n) || a.length >= 2 && rnd() < .3) a.push(n); }
@@ -444,7 +457,7 @@ function addSub(n) {
   S.seen[n] = 1; save();
   const s = subPower(n);
   if (R.subs.some(x => x.name === n)) return;
-  if (R.subs.length >= 2) R.subs.shift();
+  if (R.subs.length >= SUBMAX) R.subs.shift();
   R.subs.push(s);
   comboTitles();
 }
@@ -617,7 +630,7 @@ const RAINBOW = ["#ff5d7a", "#ffbe4d", "#fff35c", "#62ff9a", "#4dd2ff", "#9a7bff
 const app = $("app");
 function render(html) { app.innerHTML = html; scrollTo(0, 0); }
 function topbar(extra = "") {
-  return `<div class="top"><span>${extra}</span><span class="r"><button class="chip" data-a="spd">×${SPD}</button><button class="chip" data-a="snd">${S.snd ? "🔊" : "🔇"}</button></span></div>`;
+  return `<div class="top"><span>${extra}</span><span class="r">${R ? `<button class="chip" data-a="party" style="color:var(--gold);border-color:var(--gold)">編成・絆</button>` : ""}<button class="chip" data-a="spd">×${SPD}</button><button class="chip" data-a="snd">${S.snd ? "🔊" : "🔇"}</button></span></div>`;
 }
 app.addEventListener("pointerdown", e => {
   const b = e.target.closest('[data-a="auto"]'); if (!b) return;
@@ -641,9 +654,30 @@ const heroBox = () => {
 };
 const stageBar = () => `<div class="stagebar">${STAGES.map((s, i) => `<span class="${i < R.stage ? "done" : i === R.stage ? "now" : ""}">${s.n.replace("の戦い", "")}</span>`).join("")}</div>`;
 
+/* ---- 編成・絆（いつでも見返せる） ---- */
+ACT.party = () => {
+  if (!R) return;
+  const e = eff(), h = R.h, m = baseName(h.name);
+  const team = [m, ...R.subs.map(x => baseName(x.name)), ...R.items];
+  const on = e.combos.map(c => c[0]);
+  const card = (n, sub) => { const g = gById(n); return `<div class="mm r-${g[2]} f-${g[3]}"><span class="k">${g[1]}</span><span style="flex:1">${esc(n)} <small style="display:inline;color:var(--rc)">${g[2]}・${g[3]}</small><small>${sub}</small></span></div>`; };
+  const near = COMBOS.filter(c => c[1].includes(m) && !on.includes(c[0]) && !(c[0] === "義兄弟" && on.includes("桃園の誓い")));
+  const kz = (c, act) => `<div class="kz ${act ? "on" : ""}"><b>${act ? "🤝 " : ""}${esc(c[0])}</b>　${esc(c[3])}<small>${c[1].map(x => `<span class="${team.includes(x) ? "have" : "miss"}">${team.includes(x) ? "✓" : "・"}${esc(x)}</span>`).join("　")}${c[2] < c[1].length ? `（${c[2]}人以上）` : ""}</small></div>`;
+  near.sort((a, b) => (b[1].filter(x => team.includes(x)).length - b[2]) - (a[1].filter(x => team.includes(x)).length - a[2]));
+  $("mbox").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:var(--min);font-size:20px;color:var(--gold)">編成と絆</b><button class="chip" data-m="close">とじる ✕</button></div>
+  <div class="mh">主将</div>${card(h.name, esc(h.skill) + "：" + esc(h.skd))}
+  <div class="mh">副将（${R.subs.length}/${SUBMAX}）</div>${R.subs.length ? R.subs.map(x => card(x.name, "連携の強さ " + Math.round(Math.max(x.atk, x.int) * e.subMul))).join("") : '<p class="note" style="text-align:left">まだいません。「人材登用」の道で迎えられます</p>'}
+  <div class="mh">発動中の絆（${e.combos.length}）</div>${e.combos.length ? e.combos.map(c => kz(c, 1)).join("") : '<p class="note" style="text-align:left">まだありません</p>'}
+  <div class="mh">${esc(h.name)}の、まだ発動していない絆</div>${near.length ? near.map(c => kz(c, 0)).join("") : '<p class="note" style="text-align:left">この主将の絆はすべて発動中です</p>'}
+  <p class="note" style="text-align:left">✓ はそろっている武将・名品。主将が入っている絆だけ発動します</p>
+  <div class="mh">名品（${R.items.length}）</div>${R.items.length ? R.items.map(k => `<div class="kz"><b>${esc(k)}</b>　${esc(ITEMS[k][0])}</div>`).join("") : '<p class="note" style="text-align:left">まだありません</p>'}`;
+  $("modal").hidden = false;
+};
+$("modal").addEventListener("click", e => { if (e.target.id === "modal" || e.target.closest('[data-m="close"]')) $("modal").hidden = true; });
+
 /* ---- ホーム ---- */
 function home() {
-  R = null; B = null;
+  R = null; B = null; $("modal").hidden = true;
   const nCand = candCount();
   render(topbar(`挑戦 ${S.att}回`) + `
   <h1>三国ドパ伝<small>何度倒れても、天下は引き直せる</small></h1>
@@ -774,7 +808,7 @@ function recruit() {
   if (mates.length && rnd() < .65) opts.push(pick(mates));
   while (opts.length < 3) { const tot = pool.reduce((a, g) => a + w(g), 0); let r = rnd() * tot; for (const g of pool) { if ((r -= w(g)) < 0) { if (!opts.includes(g)) opts.push(g); break; } } }
   shuffle(opts);
-  render(topbar("人材登用") + heroBox() + `<div class="h2">副将を1人選ぼう</div><p class="note">副将は連携攻撃で助けてくれる。主将と組み合わせると「絆」が発動（最大2人。3人目を選ぶと最初の1人と交代）</p>
+  render(topbar("人材登用") + heroBox() + `<div class="h2">副将を1人選ぼう</div><p class="note">副将は連携攻撃で助けてくれる。主将と組み合わせると「絆」が発動（最大3人。4人目を選ぶといちばん古い1人と交代）</p>
   <div class="opts">${opts.map(g => `<button class="opt t${{ R: 2, SR: 2, SSR: 3, UR: 4 }[g[2]]}" data-a="sub" data-n="${g[0]}"><span class="ic">${g[1]}</span><span><b>${g[0]}（${g[2]}・${g[3]}）</b><small>連携の強さ ${Math.round(Math.max(subPower(g[0]).atk, subPower(g[0]).int))}${newCombosWith(g[0]).map(c => `<br><span style="color:var(--gold)">絆「${esc(c[0])}」発動：${esc(c[3])}</span>`).join("")}</small></span></button>`).join("")}</div>
   <button class="btn dark" data-a="noSub">誰も迎えない（体力20%回復）</button>`);
 }
@@ -955,7 +989,7 @@ ACT.help = () => render(topbar() + `<div class="h2">遊び方</div><div class="p
 <h3>2. 修行</h3>3枚のカードから1枚選んで能力を上げます（5回）。金・虹のカードは大きく上がります。「覚醒」を重ねると、進化する武将もいます。「荒稽古」は博打です。
 <h3>3. 分かれ道</h3>各章で、3つの道から2回選び、そのあと大将と戦います。合戦・精鋭・宝物庫・人材登用・休息・事件。体力は戦いのあとも持ち越すので、休むか攻めるかが勝負の分かれ目です。
 <h3>4. 戦闘</h3>攻撃・計略（知力で守り無視。使うと数ターン待つ）・一騎打ち（博打の大ダメージ）・防御（強攻撃の前に）・必殺（ゲージがたまったら）・撤退。「⚠次は強攻撃」が出たら防御がおすすめ。オートや倍速もあります。
-<h3>5. 副将と絆</h3>副将は連携攻撃で助けてくれます（最大2人）。主将と副将（や名品）の組み合わせで「絆」が発動します。劉備・関羽・張飛で「桃園の誓い」、劉備と諸葛亮で「水魚の交わり」、孫策と周瑜で「断金の交わり」など24種類。ガチャで主将を選ぶときに絆の相手が表示され、人材登用では絆が発動する武将に印がつきます。<h3>名品</h3>名品は赤兎馬や青龍偃月刀など12種類。
+<h3>5. 副将と絆</h3>副将は連携攻撃で助けてくれます（最大3人）。遠征中は右上の「編成」で、副将・発動中の絆・あと少しで発動する絆をいつでも見返せます。主将と副将（や名品）の組み合わせで「絆」が発動します。劉備・関羽・張飛で「桃園の誓い」、劉備と諸葛亮で「水魚の交わり」、孫策と周瑜で「断金の交わり」など24種類。ガチャで主将を選ぶときに絆の相手が表示され、人材登用では絆が発動する武将に印がつきます。<h3>名品</h3>名品は赤兎馬や青龍偃月刀など12種類。
 <h3>6. 天下統一のその先</h3>五丈原を越えて天下を獲ると、「天下を治める」か「さらなる戦へ」を選べます。
 <h3>ご注意</h3>史実や演義の人物をもとにした創作のゲームです。データはこの端末のブラウザだけに保存します。
 </div><button class="btn dark" data-a="home">もどる</button>`);
@@ -1036,7 +1070,7 @@ if (SIM) {
     })();
   } else if (t === "gacha") { S.best = 2; S.noSSR = 9; gacha(); document.querySelectorAll(".card").forEach(c => c.classList.add("open")); }
   else { newRun("関羽"); addSub("張飛"); addSub("劉備"); addItem("赤兎馬"); R.stage = 1; R.step = 1;
-    if (t === "train") { TRAIN_LEFT = 3; train(); } else if (t === "recruit") { R.subs = []; R.h = mkHero("劉備"); recruit(); } else if (t === "map") mapScreen(); else if (t === "event") { eventScreen(); }
+    if (t === "train") { TRAIN_LEFT = 3; train(); } else if (t === "party") { addSub("趙雲"); mapScreen(); ACT.party(); } else if (t === "recruit") { R.subs = []; R.h = mkHero("劉備"); recruit(); } else if (t === "map") mapScreen(); else if (t === "event") { eventScreen(); }
     else if (t === "battle") { battleScreen("battle"); B.g = 4; turn("atk"); turn("atk"); drawBattle([["c", "会心！ 関羽の攻撃！ 312のダメージ"], ["d", "強攻撃！ 敵の攻撃 88のダメージ"]]); }
     else if (t === "result") { R.kills = 7; result("lose"); } }
 } else home();
