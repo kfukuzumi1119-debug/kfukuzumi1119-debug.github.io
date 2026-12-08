@@ -177,6 +177,24 @@ h1 small{display:block;font-size:15px;color:var(--ink);letter-spacing:.3em;margi
 .foe{position:relative}
 body.war::after{content:"";position:fixed;left:0;right:0;bottom:0;height:40vh;z-index:0;pointer-events:none;background:radial-gradient(80% 100% at 50% 100%,rgba(224,74,60,.28),transparent 70%);animation:emb 2.4s ease-in-out infinite alternate}
 @keyframes emb{to{opacity:.45}}
+svg.pt{width:100%;height:100%;display:block}
+.card .pic{width:86%;aspect-ratio:1;margin-top:16px;border-radius:8px;overflow:hidden;border:1.5px solid var(--rc);background:#1a120e}
+.cards.c4 .pic,.cards.c5 .pic{margin-top:14px}
+.card .kan{display:none}
+.hero .av{padding:0;overflow:hidden}
+.opt .ic.p{padding:0;overflow:hidden;border:1.5px solid var(--oc,var(--line))}
+.mm .k{padding:0;overflow:hidden}
+.foe .av{overflow:hidden;padding:0}
+.zk div .zp{width:70%;aspect-ratio:1;border-radius:8px;overflow:hidden;margin-bottom:2px}
+#cut .k.pic{width:190px;height:190px;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 0 40px var(--cg);background:#1a120e;font-size:0}
+#cut .k.pics{display:flex;gap:8px;font-size:0}
+#cut .k.pics span{width:110px;height:110px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 0 30px var(--cg);background:#1a120e}
+#cut.has .t{top:auto;bottom:16%;transform:translateX(-50%)}
+.stats small{display:block;font-size:9px;color:var(--gold);margin-top:-2px}
+.help{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--sub);margin-left:4px}
+.rec{display:flex;justify-content:space-between;align-items:baseline;padding:8px 4px;border-bottom:1px dashed var(--line);font-size:13px}
+.rec b{font-family:var(--min);font-size:22px;color:var(--gold)}
+.rec small{display:block;color:var(--sub);font-size:11px}
 footer{text-align:center;font-size:11px;color:var(--sub);padding:16px}footer a{color:var(--sub)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:rgba(0,0,0,.85);padding:8px 16px;border-radius:999px;font-size:13px;z-index:60;opacity:0;transition:.3s;pointer-events:none}.toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.card.glow-SSR .b,.card.glow-UR .b,.cmd.ult,.press{animation:none}}
@@ -266,6 +284,103 @@ const RAR = { N: 1.0, R: 1.25, SR: 1.55, SSR: 1.95, UR: 2.45, EX: 2.7 };
 const RATE = [["UR", 1.4], ["SSR", 6], ["SR", 17], ["R", 34], ["N", 41.6]];
 const gById = n => GEN.find(g => g[0] === n) || EVO[n];
 
+/* ============ 武将の顔絵（オリジナル。図形で描く） ============ */
+// 特徴：hat=かぶりもの, beard=ひげ, face=顔色, eye=目つき, item=持ち物, old=白髪, patch=眼帯, fat=太め, fem=女性, glow=光
+const PT = {
+ "呂布": { hat: "feather", eye: "fierce", item: "halberd" }, "鬼神呂布": { hat: "feather", eye: "fierce", item: "halberd", glow: "#ff3b3b", face: "pale" },
+ "曹操": { hat: "kan", beard: "short", eye: "sharp", item: "sword" }, "魏武帝": { hat: "crown", beard: "short", eye: "sharp", item: "sword", glow: "#6fa0ff" },
+ "劉備": { hat: "kan", beard: "short", eye: "calm", item: "sword2" }, "昭烈帝": { hat: "crown", beard: "short", eye: "calm", item: "sword2", glow: "#7dffae" },
+ "関羽": { hat: "zukin", hatc: "#2f8a45", beard: "long", face: "red", eye: "narrow", item: "glaive" }, "関聖帝君": { hat: "zukin", hatc: "#e8c46a", beard: "long", face: "red", eye: "narrow", item: "glaive", glow: "#ffd24d" },
+ "諸葛亮": { hat: "lun", beard: "thin", eye: "calm", item: "fan" }, "臥龍": { hat: "lun", hatc: "#e8c46a", beard: "thin", eye: "calm", item: "fan", glow: "#c9a8ff" },
+ "張飛": { hat: "kabuto", beard: "whisker", face: "dark", eye: "fierce", item: "spear" },
+ "趙雲": { hat: "kabuto", hatc: "#e9eef5", eye: "calm", item: "spear" }, "常勝将軍": { hat: "kabuto", hatc: "#e8c46a", eye: "calm", item: "spear", glow: "#fff" },
+ "孫策": { hat: "bun", band: "#d3463a", eye: "fierce", item: "spear" }, "周瑜": { hat: "bun", band: "#ffffff", eye: "calm", item: "sword2" },
+ "司馬懿": { hat: "kan", beard: "thinlong", eye: "sharp", face: "pale" }, "馬超": { hat: "kabuto", hatc: "#e9eef5", eye: "fierce", item: "spear" },
+ "夏侯惇": { hat: "kabuto", beard: "short", eye: "fierce", patch: 1, item: "sword" },
+ "孫権": { hat: "kan", beard: "short", beardc: "#7a3a2a", eye: "calm", eyec: "#3fa8ff" }, "呉大帝": { hat: "crown", beard: "short", beardc: "#7a3a2a", eye: "calm", eyec: "#3fa8ff", glow: "#ff8a5c" },
+ "黄忠": { hat: "kabuto", beard: "long", old: 1, eye: "fierce", item: "bow" }, "典韋": { hat: "band", band: "#333", beard: "whisker", face: "dark", eye: "fierce", fat: 1 },
+ "許褚": { hat: "bald", beard: "whisker", eye: "fierce", fat: 1 }, "甘寧": { hat: "bun", band: "#ffd24d", eye: "fierce", item: "sword2" },
+ "太史慈": { hat: "kabuto", beard: "short", eye: "calm", item: "bow" }, "陸遜": { hat: "bun", band: "#3a6fd6", eye: "calm" },
+ "郭嘉": { hat: "zukin", hatc: "#222", beard: "thin", face: "pale", eye: "sharp" }, "張遼": { hat: "kabuto", beard: "short", eye: "fierce", item: "glaive" },
+ "姜維": { hat: "kabuto", eye: "calm", item: "spear" }, "魏延": { hat: "kabuto", beard: "whisker", eye: "fierce", item: "glaive" },
+ "龐統": { hat: "zukin", hatc: "#6b5a3a", beard: "whisker", face: "dark", eye: "narrow", item: "fan" }, "黄蓋": { hat: "kabuto", beard: "long", old: 1, eye: "fierce" },
+ "程普": { hat: "kabuto", beard: "short", old: 1, eye: "calm" }, "于禁": { hat: "kabuto", beard: "short", eye: "sharp" }, "楽進": { hat: "kabuto", eye: "fierce", item: "spear" },
+ "呂蒙": { hat: "bun", band: "#d3463a", beard: "short", eye: "sharp" }, "関平": { hat: "zukin", hatc: "#2f8a45", eye: "calm", item: "sword2" },
+ "周泰": { hat: "band", band: "#b8352b", beard: "short", eye: "fierce", scar: 1 }, "義勇兵": { hat: "band", band: "#ffffff", eye: "calm", item: "spear" },
+ "村の若者": { hat: "bun", eye: "calm" }, "黄巾兵": { hat: "band", band: "#e8c43a", eye: "fierce", item: "spear" }, "黄天の使徒": { hat: "band", band: "#ffe066", eye: "fierce", item: "spear", glow: "#ffe066" },
+ "一般武官": { hat: "kabuto", hatc: "#7a7a7a", beard: "short", eye: "calm" }, "文官": { hat: "kan", beard: "thin", eye: "calm" },
+ "貂蝉": { fem: 1, eye: "calm" }, "華佗": { hat: "lun", beard: "long", old: 1, eye: "calm" },
+ // 敵
+ "張角": { hat: "lun", hatc: "#e8c43a", beard: "thinlong", eye: "sharp", face: "pale", robe: "#c9a21a" }, "董卓": { hat: "kan", beard: "whisker", eye: "fierce", fat: 1, robe: "#4a2a1a" },
+ "袁紹": { hat: "kan", hatc: "#c9a21a", beard: "short", eye: "sharp", robe: "#8a6a1a" }, "孫劉連合軍": { hat: "kabuto", hatc: "#d3463a", beard: "short", eye: "fierce", robe: "#2f8a45" },
+ "南蛮王 孟獲": { hat: "nanban", beard: "whisker", face: "dark", eye: "fierce", fat: 1, robe: "#6a3a1a" }, "仙人 左慈": { hat: "lun", hatc: "#ffffff", beard: "long", old: 1, eye: "narrow", robe: "#5a5a6a" },
+};
+const FCOL = { "魏": "#2f56b0", "蜀": "#2f8a45", "呉": "#b8352b", "群": "#6a45a0", "仙": "#6a6a6a" };
+const PCACHE = {};
+function portrait(name, fac, stage) {
+  const key = name + "|" + (fac || "") + "|" + (stage ?? "");
+  if (PCACHE[key]) return PCACHE[key];
+  const g = typeof gById === "function" ? gById(name) : null;
+  let t = PT[name];
+  if (!t) { // ふつうの敵：章の色の兵
+    const cols = ["#c9a21a", "#6a2a2a", "#8a6a1a", "#2f56b0", "#3a3a5a"];
+    t = { hat: /将|猛|名将|大将/.test(name) ? "kabuto" : "helm", hatc: "#5a5a5a", beard: /将|猛/.test(name) ? "short" : "", eye: "fierce", robe: cols[stage || 0] || "#5a3a2a", item: "spear" };
+  }
+  const armor = t.robe || FCOL[fac || (g && g[3])] || "#5a3a2a";
+  const skin = { red: "#c8443a", dark: "#8a5a3a", pale: "#f2dcc4" }[t.face] || "#e9c39d";
+  const hairc = t.old ? "#e8e4da" : "#1c1410", beardc = t.old ? "#efeae0" : (t.beardc || "#1c1410");
+  const fx = t.fat ? 18 : 15, out = [];
+  out.push(`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="pt">`);
+  out.push(`<rect width="100" height="100" fill="${armor}" opacity=".35"/><circle cx="50" cy="44" r="40" fill="${armor}" opacity=".35"/>`);
+  if (t.glow) out.push(`<circle cx="50" cy="46" r="44" fill="none" stroke="${t.glow}" stroke-width="5" opacity=".75"/><circle cx="50" cy="46" r="36" fill="${t.glow}" opacity=".18"/>`);
+  // 持ち物（体の後ろ）
+  const it = t.item;
+  if (it === "halberd") out.push(`<path d="M86 100 L86 6" stroke="#5a3a1a" stroke-width="3"/><path d="M86 6 L82 20 L90 20 Z" fill="#dfe6ee"/><path d="M86 22 Q96 24 96 34 Q90 30 86 32 Q82 30 76 34 Q76 24 86 22Z" fill="#dfe6ee" stroke="#8a9aa8"/>`);
+  if (it === "glaive") out.push(`<path d="M86 100 L86 14" stroke="#5a3a1a" stroke-width="3"/><path d="M86 14 Q98 0 94 26 Q90 22 86 26 Z" fill="#cfe0d8" stroke="#2f8a45" stroke-width="1.5"/>`);
+  if (it === "spear") out.push(`<path d="M88 100 L88 8" stroke="#5a3a1a" stroke-width="3"/><path d="M88 0 L84 14 L92 14 Z" fill="#dfe6ee"/><path d="M84 16 L92 16" stroke="#d3463a" stroke-width="4"/>`);
+  if (it === "bow") out.push(`<path d="M84 8 Q102 50 84 92" stroke="#7a4a1a" stroke-width="3.5" fill="none"/><path d="M84 8 L84 92" stroke="#ddd" stroke-width="1"/>`);
+  if (it === "sword" || it === "sword2") out.push(`<path d="M84 100 L84 30" stroke="#dfe6ee" stroke-width="4"/><path d="M78 72 L90 72" stroke="#c9a21a" stroke-width="4"/>${it === "sword2" ? `<path d="M16 100 L16 34" stroke="#dfe6ee" stroke-width="4"/><path d="M10 72 L22 72" stroke="#c9a21a" stroke-width="4"/>` : ""}`);
+  // 体
+  out.push(`<path d="M12 100 Q14 70 50 66 Q86 70 88 100 Z" fill="${armor}"/><path d="M36 68 L50 86 L64 68 Z" fill="#f3e9d8" opacity=".85"/>`);
+  if (!t.fem && !/lun|kan|crown/.test(t.hat || "")) out.push(`<ellipse cx="22" cy="78" rx="12" ry="8" fill="${armor}" stroke="#000" stroke-opacity=".3"/><ellipse cx="78" cy="78" rx="12" ry="8" fill="${armor}" stroke="#000" stroke-opacity=".3"/><path d="M30 86 L70 86" stroke="#000" stroke-opacity=".25" stroke-width="2"/>`);
+  if (t.fem) out.push(`<path d="M30 30 Q26 70 22 92 L36 74 Z" fill="#1c1410"/><path d="M70 30 Q74 70 78 92 L64 74 Z" fill="#1c1410"/>`);
+  out.push(`<rect x="44" y="58" width="12" height="12" fill="${skin}"/>`);
+  // 顔
+  out.push(`<ellipse cx="50" cy="46" rx="${fx}" ry="18" fill="${skin}"/><ellipse cx="${50 - fx}" cy="47" rx="3" ry="4" fill="${skin}"/><ellipse cx="${50 + fx}" cy="47" rx="3" ry="4" fill="${skin}"/>`);
+  // 目・眉
+  const ec = t.eyec || "#1c1410";
+  if (t.eye === "fierce") out.push(`<path d="M38 37 L47 41" stroke="${hairc}" stroke-width="3"/><path d="M62 37 L53 41" stroke="${hairc}" stroke-width="3"/><ellipse cx="43" cy="45" rx="3" ry="2.4" fill="${ec}"/><ellipse cx="57" cy="45" rx="3" ry="2.4" fill="${ec}"/>`);
+  else if (t.eye === "narrow") out.push(`<path d="M37 38 L47 39" stroke="${hairc}" stroke-width="3"/><path d="M63 38 L53 39" stroke="${hairc}" stroke-width="3"/><path d="M39 45 L47 44" stroke="${ec}" stroke-width="2.4"/><path d="M61 45 L53 44" stroke="${ec}" stroke-width="2.4"/>`);
+  else if (t.eye === "sharp") out.push(`<path d="M38 38 L47 40" stroke="${hairc}" stroke-width="2.2"/><path d="M62 38 L53 40" stroke="${hairc}" stroke-width="2.2"/><path d="M39 45 Q43 42 47 45" stroke="${ec}" stroke-width="2.4" fill="none"/><path d="M53 45 Q57 42 61 45" stroke="${ec}" stroke-width="2.4" fill="none"/>`);
+  else out.push(`<path d="M39 39 Q43 37 47 39" stroke="${hairc}" stroke-width="2" fill="none"/><path d="M53 39 Q57 37 61 39" stroke="${hairc}" stroke-width="2" fill="none"/><ellipse cx="43" cy="45" rx="2.6" ry="2.4" fill="${ec}"/><ellipse cx="57" cy="45" rx="2.6" ry="2.4" fill="${ec}"/>`);
+  if (t.fem) out.push(`<path d="M40 41 L37 39" stroke="#1c1410" stroke-width="1.5"/><path d="M60 41 L63 39" stroke="#1c1410" stroke-width="1.5"/><path d="M46 56 Q50 58 54 56" stroke="#c8443a" stroke-width="2.4" fill="none"/>`);
+  else out.push(`<path d="M46 56 L54 56" stroke="#5a2a1a" stroke-width="1.8"/>`);
+  out.push(`<path d="M50 46 L48 52 L51 52" stroke="#000" stroke-opacity=".3" stroke-width="1.2" fill="none"/>`);
+  if (t.patch) out.push(`<path d="M32 40 L68 34" stroke="#111" stroke-width="2"/><ellipse cx="43" cy="44" rx="6" ry="5" fill="#111"/>`);
+  if (t.scar) out.push(`<path d="M56 36 L62 52" stroke="#8a2a1a" stroke-width="1.6"/>`);
+  // ひげ
+  const b = t.beard;
+  if (b === "long") out.push(`<path d="M40 54 Q50 60 60 54 Q62 74 50 92 Q38 74 40 54 Z" fill="${beardc}"/><path d="M42 54 Q50 52 58 54" stroke="${beardc}" stroke-width="3" fill="none"/>`);
+  if (b === "short") out.push(`<path d="M41 55 Q50 59 59 55 Q58 66 50 68 Q42 66 41 55 Z" fill="${beardc}"/><path d="M43 54 Q50 52 57 54" stroke="${beardc}" stroke-width="2.6" fill="none"/>`);
+  if (b === "thin" || b === "thinlong") out.push(`<path d="M44 54 Q47 52 50 54 Q53 52 56 54" stroke="${beardc}" stroke-width="1.6" fill="none"/><path d="M50 60 L50 ${b === "thinlong" ? 80 : 70}" stroke="${beardc}" stroke-width="2.2"/>`);
+  if (b === "whisker") out.push(`<path d="M34 50 L30 58 L37 58 L34 66 L42 62 L44 70 L50 64 L56 70 L58 62 L66 66 L63 58 L70 58 L66 50 Q50 64 34 50 Z" fill="${beardc}"/>`);
+  // かぶりもの
+  const hc = t.hatc, h = t.hat;
+  if (h === "kabuto" || h === "helm") out.push(`<path d="M32 40 Q32 20 50 18 Q68 20 68 40 L64 36 Q50 30 36 36 Z" fill="${hc || "#3a3a3a"}" stroke="#000" stroke-opacity=".35"/>${h === "kabuto" ? `<path d="M50 18 L46 6 L50 2 L54 6 Z" fill="#d3463a"/><path d="M30 40 L26 48 L34 44 Z" fill="${hc || "#3a3a3a"}"/><path d="M70 40 L74 48 L66 44 Z" fill="${hc || "#3a3a3a"}"/>` : ""}`);
+  if (h === "kan" || h === "crown") out.push(`<path d="M34 32 Q34 24 50 23 Q66 24 66 32 Z" fill="#1c1410"/><rect x="${h === "crown" ? 28 : 42}" y="${h === "crown" ? 14 : 12}" width="${h === "crown" ? 44 : 16}" height="${h === "crown" ? 6 : 12}" rx="2" fill="${hc || (h === "crown" ? "#1c1410" : "#1c1410")}"/>${h === "crown" ? `<rect x="46" y="18" width="8" height="10" fill="#1c1410"/>${[30, 36, 42, 58, 64, 70].map(x => `<path d="M${x} 20 L${x} 30" stroke="#e8c46a" stroke-width="1.5"/><circle cx="${x}" cy="31" r="1.6" fill="#ff5d7a"/>`).join("")}` : ""}`);
+  if (h === "zukin") out.push(`<path d="M32 40 Q30 22 50 20 Q70 22 68 40 Q58 30 50 31 Q42 30 32 40 Z" fill="${hc || "#2f8a45"}"/><path d="M66 30 Q78 36 74 52" stroke="${hc || "#2f8a45"}" stroke-width="5" fill="none"/>`);
+  if (h === "lun") out.push(`<path d="M34 34 Q34 18 50 16 Q66 18 66 34 Q58 28 50 28 Q42 28 34 34 Z" fill="${hc || "#f3efe6"}" stroke="#8a8070"/><path d="M40 20 L60 20 M40 25 L60 25" stroke="#8a8070" stroke-width="1"/>`);
+  if (h === "bun") out.push(`<path d="M34 40 Q32 24 50 24 Q68 24 66 40 Q60 32 50 32 Q40 32 34 40 Z" fill="${hairc}"/><circle cx="50" cy="20" r="6" fill="${hairc}"/>${t.band ? `<path d="M34 34 Q50 28 66 34" stroke="${t.band}" stroke-width="3.5" fill="none"/>` : ""}`);
+  if (h === "band") out.push(`<path d="M34 40 Q32 26 50 26 Q68 26 66 40 Q60 34 50 34 Q40 34 34 40 Z" fill="${hairc}"/><path d="M33 36 Q50 30 67 36" stroke="${t.band}" stroke-width="5" fill="none"/><path d="M67 36 L76 42 M67 36 L74 46" stroke="${t.band}" stroke-width="3"/>`);
+  if (h === "bald") out.push(`<path d="M36 34 Q40 26 50 26 Q60 26 64 34" stroke="#000" stroke-opacity=".15" stroke-width="2" fill="none"/>`);
+  if (h === "feather") out.push(`<path d="M34 36 Q34 22 50 21 Q66 22 66 36 Q58 30 50 30 Q42 30 34 36 Z" fill="#c9a21a" stroke="#5a3a00"/><path d="M44 22 Q30 -4 10 4" stroke="#d3463a" stroke-width="3.5" fill="none"/><path d="M56 22 Q70 -4 90 4" stroke="#d3463a" stroke-width="3.5" fill="none"/><path d="M44 22 Q32 0 14 6" stroke="#ffd24d" stroke-width="1.2" fill="none"/><path d="M56 22 Q68 0 86 6" stroke="#ffd24d" stroke-width="1.2" fill="none"/><circle cx="50" cy="24" r="3" fill="#ff3b3b"/>`);
+  if (h === "nanban") out.push(`${[20, 32, 44, 56, 68, 80].map((x, i) => `<path d="M50 28 L${x} ${4 + (i % 2) * 6}" stroke="${["#d3463a", "#ffd24d", "#3fa8ff"][i % 3]}" stroke-width="4"/>`).join("")}<path d="M34 34 Q50 24 66 34" stroke="#c9a21a" stroke-width="6" fill="none"/>`);
+  if (t.fem) out.push(`<path d="M32 44 Q30 22 50 20 Q70 22 68 44 Q64 30 50 29 Q36 30 32 44 Z" fill="#1c1410"/><circle cx="50" cy="18" r="7" fill="#1c1410"/><path d="M58 20 L70 12" stroke="#e8c46a" stroke-width="2"/><circle cx="70" cy="12" r="3" fill="#ff5d9a"/><circle cx="62" cy="26" r="2.5" fill="#ff5d9a"/>`);
+  if (it === "fan") out.push(`<path d="M74 100 L74 70" stroke="#7a4a1a" stroke-width="3"/><path d="M74 72 Q60 50 74 38 Q88 50 74 72 Z" fill="#f3efe6" stroke="#bbb"/><path d="M74 70 L74 42 M74 70 L66 50 M74 70 L82 50" stroke="#ccc" stroke-width=".8"/>`);
+  out.push(`</svg>`);
+  return PCACHE[key] = out.join("");
+}
+
 /* ============ 敵と章 ============ */
 const STAGES = [
  { n: "黄巾の乱", foes: ["黄巾の賊", "黄巾の将", "太平道の信者"], elite: "黄巾の大将 張宝", boss: ["張角", "角", "大賢良師。妖術で天を呼ぶ", "youjutsu"], line: "蒼天すでに死す……！" },
@@ -280,7 +395,7 @@ const URA = [
 ];
 
 /* ============ 保存 ============ */
-let S = { att: 0, clears: 0, ura: 0, best: 0, seen: {}, used: {}, foes: {}, ttl: {}, spd: 1, snd: 1, auto: 0, noSSR: 0, pts: 0, ptsAll: 0, up: {}, mas: {}, trial: 0, trialMax: 0, daily: {}, combo: {} };
+let S = { rec: {}, att: 0, clears: 0, ura: 0, best: 0, seen: {}, used: {}, foes: {}, ttl: {}, spd: 1, snd: 1, auto: 0, noSSR: 0, pts: 0, ptsAll: 0, up: {}, mas: {}, trial: 0, trialMax: 0, daily: {}, combo: {} };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) S = Object.assign(S, s); } catch (e) {}
 const save = () => { if (SIM) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 SPD = S.spd || 1;
@@ -452,7 +567,7 @@ function trainText(o) {
   if (o.type === "awake") return ["覚", "覚醒の修行", "全能力+15%。続けて覚醒すると、進化する武将も", "t4"];
   if (o.type === "gamble") return ["賭", "命がけの荒稽古", "50%で全能力+20%／50%で体力-25%（博打）", "risk"];
   if (o.type === "rest") return ["休", "休養", "体力を全回復し、最大体力+25", "t2"];
-  return [o.t[0], o.t[1] + "（" + TIER[o.tier] + "）", { atk: "武力", def: "統率", int: "知力", hpm: "体力", crit: "会心率" }[o.t[2]] + " +" + o.v + (o.t[2] === "crit" ? "%" : ""), "t" + o.tier];
+  return [o.t[0], o.t[1] + "（" + TIER[o.tier] + "）", { atk: "武力", def: "統率", int: "知力", hpm: "体力", crit: "会心率" }[o.t[2]] + " +" + o.v + (o.t[2] === "crit" ? "%" : "") + "　" + { atk: "（攻撃が強くなる）", def: "（受けるダメージが減る）", int: "（計略が強くなる）", hpm: "（倒れにくくなる）", crit: "（大ダメージが出やすい）" }[o.t[2]], "t" + o.tier];
 }
 function applyTrain(o) {
   const h = R.h, res = { msg: "", big: 0 };
@@ -503,7 +618,7 @@ function heal(p) { R.hp = Math.min(eff().hpm, Math.round(R.hp + eff().hpm * p));
 function addItem(n) { if (!R.items.includes(n)) R.items.push(n); if (R.items.length >= 4) title("宝物庫"); comboTitles(); }
 function comboTitles() {
   const cs = activeCombos(R.h.name, R.subs, R.items);
-  for (const c of cs) { if (!S.combo) S.combo = {}; if (!S.combo[c[0]]) { S.combo[c[0]] = 1; save(); if (!SIM) { SFX.awake(); setTimeout(() => { thunder(); cutin("絆", c[0], c[1].join("・") + "　" + c[3], "gold"); }, 250); } } }
+  for (const c of cs) { if (!S.combo) S.combo = {}; if (!S.combo[c[0]]) { S.combo[c[0]] = 1; save(); if (!SIM) { SFX.awake(); setTimeout(() => { thunder(); cutin(c[1].filter(x => [R.h.name, baseName(R.h.name), ...R.subs.map(s => s.name)].includes(x) && PT[x]).slice(0, 3), c[0], c[1].join("・") + "　" + c[3], "gold"); }, 250); } } }
   if (cs.length) title("絆"); if (cs.some(c => c[0] === "桃園の誓い")) title("桃園の誓い"); if (cs.some(c => c[0] === "五虎大将")) title("五虎大将");
   if (cs.length >= 3) title("絆の大将");
   if (Object.keys(S.combo || {}).length >= 10) title("絆の書");
@@ -625,7 +740,7 @@ function turn(cmd) {
 }
 function winBattle() {
   const e = eff();
-  R.kills++;
+  R.kills++; if (!SIM) { S.rec = S.rec || {}; S.rec.kills = (S.rec.kills || 0) + 1; }
   if (R.h.key === "hadou") heal(.08); if (R.h.key === "hadou2") heal(.12);
   if (e.win) heal(e.win);
   if (R.h.key === "katsumoku") R.h.katsu++;
@@ -680,8 +795,12 @@ function shake() { if (SIM) return; const a = $("app"); a.classList.remove("shak
 // カットイン：大きな漢字・題字・一言が画面を横切る
 function cutin(kan, big, small, color) {
   if (SIM) return; const c = $("cut");
-  $("cutK").textContent = kan; $("cutT").textContent = big; $("cutS").textContent = small || "";
-  c.className = ""; void c.offsetWidth; c.className = (color || "gold") + " on";
+  const K = $("cutK"); K.className = "k";
+  if (Array.isArray(kan)) { K.innerHTML = kan.map(n => `<span>${portrait(n)}</span>`).join(""); K.className = "k pics"; }
+  else if (kan && kan.length > 1) { K.innerHTML = portrait(kan); K.className = "k pic"; }
+  else K.textContent = kan;
+  $("cutT").textContent = big; $("cutS").textContent = small || "";
+  c.className = ""; void c.offsetWidth; c.className = (color || "gold") + " on" + (K.className !== "k" ? " has" : "");
 }
 function thunder() { if (SIM) return; flash("#fff"); setTimeout(() => flash("rgba(160,180,255,.8)"), 120); tone(60, 0, .5, "sawtooth", .2, 30); }
 function floatNum(where, txt, cls) {
@@ -720,21 +839,33 @@ app.addEventListener("click", e => {
 const ACT = {};
 const heroBox = () => {
   const e = eff(), h = R.h;
-  return `<div class="panel"><div class="hero r-${h.rar} f-${h.fac}"><div class="av">${h.kan}</div><div style="flex:1;min-width:0"><div class="nm">${esc(h.name)}<small>${h.rar}・${h.fac}${masLv(h.name) ? "・熟練" + masLv(h.name) : ""}${R.trial ? "・試練" + R.trial : ""}</small></div>
+  return `<div class="panel"><div class="hero r-${h.rar} f-${h.fac}"><div class="av">${portrait(h.name)}</div><div style="flex:1;min-width:0"><div class="nm">${esc(h.name)}<small>${h.rar}・${h.fac}${masLv(h.name) ? "・熟練" + masLv(h.name) : ""}${R.trial ? "・試練" + R.trial : ""}</small></div>
   <div style="font-size:11px;color:var(--sub)">${esc(h.skill)}：${esc(h.skd)}</div><div class="bar"><i style="width:${Math.round(R.hp / e.hpm * 100)}%"></i></div><div style="font-size:11px;color:var(--sub)">体力 ${R.hp} / ${e.hpm}</div></div></div>
-  <div class="stats"><div>武力<b>${e.atk}</b></div><div>統率<b>${e.def}</b></div><div>知力<b>${e.int}</b></div><div>会心<b>${Math.min(95, e.crit)}%</b></div><div>戦力<b>${power()}</b></div></div>
+  <div class="stats"><div>武力<small>攻撃</small><b>${e.atk}</b></div><div>統率<small>守り</small><b>${e.def}</b></div><div>知力<small>計略</small><b>${e.int}</b></div><div>会心<small>大ダメ率</small><b>${Math.min(95, e.crit)}%</b></div><div>戦力<small><button class="help" data-a="statHelp">見方</button></small><b>${power()}</b></div></div>
   ${R.subs.length || e.combos.length ? `<div class="subs">${R.subs.map(s => `<span>副将 ${esc(s.name)}</span>`).join("")}${e.combos.map(c => `<span style="color:var(--gold);border-color:var(--gold)" title="${esc(c[3])}">絆 ${esc(c[0])}</span>`).join("")}</div>` : ""}
   ${R.items.length ? `<div class="items">名品：${R.items.map(esc).join("・")}</div>` : ""}</div>`;
 };
 const stageBar = () => `<div class="stagebar">${STAGES.map((s, i) => `<span class="${i < R.stage ? "done" : i === R.stage ? "now" : ""}">${s.n.replace("の戦い", "")}</span>`).join("")}</div>`;
 
+/* ---- 能力の見方 ---- */
+ACT.statHelp = () => {
+  $("mbox").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:var(--min);font-size:20px;color:var(--gold)">能力の見方</b><button class="chip" data-m="close">とじる ✕</button></div>
+  <div class="kz on"><b>武力（攻撃）</b>　「攻撃」「一騎打ち」「必殺」のダメージが上がる。敵の守りで少し減る</div>
+  <div class="kz on"><b>統率（守り）</b>　敵から受けるダメージが減る。統率の約半分だけダメージが減る。強攻撃（3ターンごと）の前は「防御」でさらに60%減</div>
+  <div class="kz on"><b>知力（計略）</b>　「計略」のダメージが上がる。計略は敵の守りを無視するので、守りの固い敵や大将に強い。使うと数ターン待つ。必殺も武力と知力の高いほうで決まる</div>
+  <div class="kz on"><b>体力</b>　0になると討ち死に。遠征中は持ち越すので、休む・手当てで回復する</div>
+  <div class="kz on"><b>会心（大ダメージの確率）</b>　攻撃・必殺が会心になる確率。会心は約2倍のダメージ</div>
+  <div class="kz"><b>戦力</b>　強さの目安（能力と副将の合計）。記録にも残る</div>
+  <p class="note" style="text-align:left">戦闘のボタンに、いまの能力での見込みのダメージが出ます。武力が高ければ攻撃、知力が高ければ計略が得意です。</p>`;
+  $("modal").hidden = false;
+};
 /* ---- 編成・絆（いつでも見返せる） ---- */
 ACT.party = () => {
   if (!R) return;
   const e = eff(), h = R.h, m = baseName(h.name);
   const team = [m, ...R.subs.map(x => baseName(x.name)), ...R.items];
   const on = e.combos.map(c => c[0]);
-  const card = (n, sub) => { const g = gById(n); return `<div class="mm r-${g[2]} f-${g[3]}"><span class="k">${g[1]}</span><span style="flex:1">${esc(n)} <small style="display:inline;color:var(--rc)">${g[2]}・${g[3]}</small><small>${sub}</small></span></div>`; };
+  const card = (n, sub) => { const g = gById(n); return `<div class="mm r-${g[2]} f-${g[3]}"><span class="k">${portrait(n)}</span><span style="flex:1">${esc(n)} <small style="display:inline;color:var(--rc)">${g[2]}・${g[3]}</small><small>${sub}</small></span></div>`; };
   const near = COMBOS.filter(c => c[1].includes(m) && !on.includes(c[0]) && !(c[0] === "義兄弟" && on.includes("桃園の誓い")));
   const kz = (c, act) => `<div class="kz ${act ? "on" : ""}"><b>${act ? "🤝 " : ""}${esc(c[0])}</b>　${esc(c[3])}<small>${c[1].map(x => `<span class="${team.includes(x) ? "have" : "miss"}">${team.includes(x) ? "✓" : "・"}${esc(x)}</span>`).join("　")}${c[2] < c[1].length ? `（${c[2]}人以上）` : ""}</small></div>`;
   near.sort((a, b) => (b[1].filter(x => team.includes(x)).length - b[2]) - (a[1].filter(x => team.includes(x)).length - a[2]));
@@ -758,6 +889,7 @@ function home() {
   <p class="lead">武将を<b>引いて</b>、修行と分かれ道を<b>選んで</b>、<br>黄巾の乱から五丈原まで勝ち抜け。<br>天下を獲れるのは、ひと握り。</p>
   <div class="panel" style="text-align:center;font-size:13px;color:var(--sub)">天下統一 <b style="color:var(--gold)">${S.clears}</b>回 ／ 最高到達 <b style="color:var(--ink)">${S.best >= 5 ? "天下統一" : STAGES[S.best].n}</b> ／ 称号 ${Object.keys(S.ttl).length}/${TITLES.length}</div>
   <div class="panel" style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:var(--sub)">天命ポイント</span><b style="font-family:var(--min);font-size:26px;color:var(--gold)">${S.pts || 0}</b></div>
+  ${(S.rec || {}).maxDmg ? `<div class="panel" style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--sub)"><span>最大ダメージ<br><small>${esc(S.rec.maxDmg.who)}の${esc(S.rec.maxDmg.how)}</small></span><b style="font-family:var(--min);font-size:24px;color:var(--ink)">${S.rec.maxDmg.v}</b></div>` : ""}
   ${S.trialMax ? `<div class="panel"><div style="font-size:13px;color:var(--sub);margin-bottom:6px">天命の試練（敵が強くなり、ポイントが増える）</div><div class="tabs" style="flex-wrap:wrap">${Array.from({ length: S.trialMax + 1 }, (_, i) => `<button class="${(S.trial || 0) === i ? "on" : ""}" data-a="trial" data-t="${i}" style="flex:0 0 auto;min-width:42px">${i ? "試" + i : "通常"}</button>`).join("")}</div><p class="note">${S.trial ? `試練${S.trial}：敵の体力・攻撃+${S.trial * 12}%・ポイント×${(1 + .25 * S.trial).toFixed(2)}` : "天下統一するたびに、次の試練が開く"}</p></div>` : ""}
   <button class="btn red" data-a="go">出陣する（${S.att + 1}回目）<small>武将ガチャ：${nCand}人の中から主将を選べる${ulv("reroll") ? "・引き直し" + ulv("reroll") + "回" : ""}</small></button>
   <button class="btn" data-a="daily">今日の天命 ${(S.daily || {})[today()] ? "（挑戦済み）" : "（初回はポイント2倍）"}<small>毎日同じ4人の候補から選ぶお題</small></button>
@@ -813,7 +945,7 @@ function gacha(reroll) {
   if (SIM) return;
   const glow = r => r === "UR" ? "glow-UR" : r === "SSR" ? "glow-SSR" : r === "SR" ? "glow-SR" : "";
   render(topbar(`${S.att}回目の出陣`) + `<div class="h2">${DAILY ? "今日の天命" : "武将ガチャ"}</div><p class="note">光っているカードはレアの予感。タップしてめくろう</p>
-  <div class="cards c${n}">${CAND.map((c, i) => { const g = gById(c); return `<div class="card r-${g[2]} f-${g[3]} ${glow(g[2])}" data-i="${i}"><div class="in"><div class="b">天</div><div class="f"><span class="rar">${g[2]}</span><span class="fac">${g[3]}</span><div class="kan">${g[1]}</div><div class="nm">${esc(g[0])}</div><div class="sk">${esc(g[9])}<br>${esc(g[10])}</div></div></div></div>`; }).join("")}</div>
+  <div class="cards c${n}">${CAND.map((c, i) => { const g = gById(c); return `<div class="card r-${g[2]} f-${g[3]} ${glow(g[2])}" data-i="${i}"><div class="in"><div class="b">天</div><div class="f"><span class="rar">${g[2]}</span><span class="fac">${g[3]}</span><div class="pic">${portrait(g[0])}</div><div class="nm">${esc(g[0])}</div><div class="sk">${esc(g[9])}<br>${esc(g[10])}</div></div></div></div>`; }).join("")}</div>
   ${hasHigh ? `<button class="press" id="press"><i></i><span>天命の<br>太鼓</span></button><p class="note" id="pnote">長押しして、天に問え（タップでもOK）</p>` : `<button class="btn dark" data-a="flipall">すべてめくる</button>`}
   <div id="chooseArea"></div>${REROLL > 0 ? `<button class="btn dark" data-a="reroll">引き直す（あと${REROLL}回）</button>` : ""}`);
   const cards = [...app.querySelectorAll(".card")];
@@ -821,7 +953,7 @@ function gacha(reroll) {
   const open = (el) => {
     if (el.classList.contains("open")) return; el.classList.add("open"); opened++; SFX.flip();
     const g = gById(CAND[+el.dataset.i]);
-    setTimeout(() => { SFX.rar(g[2]); const r = el.getBoundingClientRect(); if (g[2] === "UR") { thunder(); burst(r.left + r.width / 2, r.top + r.height / 2, 140, RAINBOW, 1.3); cutin(g[1], "天下無双", g[0] + "　「" + g[14] + "」", "rainbow"); buzz([60, 40, 120]); } else if (g[2] === "SSR") { burst(r.left + r.width / 2, r.top + r.height / 2, 60, ["#ffd24d", "#fff1b8", "#b8231e"], 1); buzz(40); } }, 300 / SPD);
+    setTimeout(() => { SFX.rar(g[2]); const r = el.getBoundingClientRect(); if (g[2] === "UR") { thunder(); burst(r.left + r.width / 2, r.top + r.height / 2, 140, RAINBOW, 1.3); cutin(g[0], "天下無双", g[0] + "　「" + g[14] + "」", "rainbow"); buzz([60, 40, 120]); } else if (g[2] === "SSR") { burst(r.left + r.width / 2, r.top + r.height / 2, 60, ["#ffd24d", "#fff1b8", "#b8231e"], 1); buzz(40); } }, 300 / SPD);
     if (opened === cards.length) setTimeout(showChoose, 700 / SPD);
   };
   cards.forEach(c => c.onclick = () => open(c));
@@ -847,7 +979,7 @@ function prep() {
   if (!k) { train(); return; }
   if (k === "item") { const opts = shuffle(Object.keys(ITEMS)).slice(0, 3); render(topbar("出陣の準備") + heroBox() + `<div class="h2">宝物の継承</div><p class="note">名品を1つ持って出陣できる</p><div class="opts">${opts.map(x => `<button class="opt t3" data-a="prepItem" data-k="${x}"><span class="ic">宝</span><span><b>${x}</b><small>${ITEMS[x][0]}</small></span></button>`).join("")}</div>`); }
   else { const pool = GEN.filter(g => g[2] !== "N" && g[2] !== "EX" && g[0] !== R.h.name); const mates = pool.filter(g => newCombosWith(g[0]).length); const opts = shuffle([...(mates.length ? [pick(mates)] : []), ...shuffle(pool.filter(g => g[2] === "R" || g[2] === "SR"))].filter((g, i, a) => a.indexOf(g) === i)).slice(0, 3);
-    render(topbar("出陣の準備") + heroBox() + `<div class="h2">旧友の加勢</div><p class="note">副将を1人連れて出陣できる</p><div class="opts">${opts.map(g => `<button class="opt t2" data-a="prepSub" data-n="${g[0]}"><span class="ic">${g[1]}</span><span><b>${g[0]}（${g[2]}）</b><small>${newCombosWith(g[0]).map(c => `<span style="color:var(--gold)">絆「${esc(c[0])}」発動：${esc(c[3])}</span>`).join("") || "連携の強さ " + Math.round(Math.max(subPower(g[0]).atk, subPower(g[0]).int))}</small></span></button>`).join("")}</div>`); }
+    render(topbar("出陣の準備") + heroBox() + `<div class="h2">旧友の加勢</div><p class="note">副将を1人連れて出陣できる</p><div class="opts">${opts.map(g => `<button class="opt t2" data-a="prepSub" data-n="${g[0]}"><span class="ic p">${portrait(g[0])}</span><span><b>${g[0]}（${g[2]}）</b><small>${newCombosWith(g[0]).map(c => `<span style="color:var(--gold)">絆「${esc(c[0])}」発動：${esc(c[3])}</span>`).join("") || "連携の強さ " + Math.round(Math.max(subPower(g[0]).atk, subPower(g[0]).int))}</small></span></button>`).join("")}</div>`); }
 }
 ACT.prepItem = b => { addItem(b.dataset.k); SFX.rar("SR"); prep(); };
 ACT.prepSub = b => { addSub(b.dataset.n); SFX.rar("R"); prep(); };
@@ -868,7 +1000,7 @@ function autoTrain(o) { // いちばん良さそうなもの
 ACT.tr = async b => {
   const o = TOPTS[+b.dataset.i], res = applyTrain(o); TRAIN_LEFT--;
   SFX.tap();
-  if (res.big === 2) { SFX.awake(); thunder(); cutin(R.h.kan, "覚醒", R.h.name + "　覚醒" + R.h.awake + "回目", "gold"); buzz([40, 30, 80]); }
+  if (res.big === 2) { SFX.awake(); thunder(); cutin(R.h.name, "覚醒", R.h.name + "　覚醒" + R.h.awake + "回目", "gold"); buzz([40, 30, 80]); }
   else if (res.big) { SFX.rar("SR"); burst(innerWidth / 2, innerHeight / 2, 40, ["#ffd24d", "#fff"], .8); }
   else if (res.bad) { SFX.hurt(); shake(); }
   if (res.evolve) { await sleep(900); await evolveShow(); }
@@ -878,7 +1010,7 @@ ACT.trSkip = async () => { while (TRAIN_LEFT > 0) { const r = applyTrain(autoTra
 async function evolveShow() {
   const from = R.h.name; evolve();
   SFX.awake(); flash("conic-gradient(#ff5d7a,#ffbe4d,#fff35c,#62ff9a,#4dd2ff,#9a7bff,#ff5d7a)"); burst(innerWidth / 2, innerHeight / 2, 160, RAINBOW, 1.4); buzz([80, 40, 80, 40, 160]);
-  thunder(); cutin(R.h.kan, "進化", from + " → " + R.h.name, "rainbow");
+  thunder(); cutin(R.h.name, "進化", from + " → " + R.h.name, "rainbow");
   await sleep(1500);
   toast(R.h.name + "「" + R.h.line + "」");
 }
@@ -916,7 +1048,7 @@ function recruit() {
   while (opts.length < 3) { const tot = pool.reduce((a, g) => a + w(g), 0); let r = rnd() * tot; for (const g of pool) { if ((r -= w(g)) < 0) { if (!opts.includes(g)) opts.push(g); break; } } }
   shuffle(opts);
   render(topbar("人材登用") + heroBox() + `<div class="h2">副将を1人選ぼう</div><p class="note">副将は連携攻撃で助けてくれる。主将と組み合わせると「絆」が発動（最大3人。4人目を選ぶといちばん古い1人と交代）</p>
-  <div class="opts">${opts.map(g => `<button class="opt t${{ R: 2, SR: 2, SSR: 3, UR: 4 }[g[2]]}" data-a="sub" data-n="${g[0]}"><span class="ic">${g[1]}</span><span><b>${g[0]}（${g[2]}・${g[3]}）</b><small>連携の強さ ${Math.round(Math.max(subPower(g[0]).atk, subPower(g[0]).int))}${newCombosWith(g[0]).map(c => `<br><span style="color:var(--gold)">絆「${esc(c[0])}」発動：${esc(c[3])}</span>`).join("")}</small></span></button>`).join("")}</div>
+  <div class="opts">${opts.map(g => `<button class="opt t${{ R: 2, SR: 2, SSR: 3, UR: 4 }[g[2]]}" data-a="sub" data-n="${g[0]}"><span class="ic p">${portrait(g[0])}</span><span><b>${g[0]}（${g[2]}・${g[3]}）</b><small>連携の強さ ${Math.round(Math.max(subPower(g[0]).atk, subPower(g[0]).int))}${newCombosWith(g[0]).map(c => `<br><span style="color:var(--gold)">絆「${esc(c[0])}」発動：${esc(c[3])}</span>`).join("")}</small></span></button>`).join("")}</div>
   <button class="btn dark" data-a="noSub">誰も迎えない（体力20%回復）</button>`);
 }
 ACT.sub = b => { addSub(b.dataset.n); SFX.rar("R"); mapScreen(b.dataset.n + "が副将になった"); };
@@ -941,8 +1073,8 @@ ACT.ev = b => { const c = EV.c[+b.dataset.i], m = c[2](); SFX.tap(); R.hp = Math
 function bossIntro() {
   startBattle("boss");
   const f = B.f;
-  setTimeout(() => { thunder(); cutin(f.kan, "大将戦", f.name + "「" + f.line + "」", "red"); }, 200);
-  render(topbar(STAGES[R.stage].n + "　大将戦") + stageBar() + `<div class="foe"><div class="av boss">${f.kan}</div><div class="nm">${esc(f.name)}<small>${esc(f.desc)}</small></div></div>
+  setTimeout(() => { thunder(); cutin(f.name, "大将戦", f.name + "「" + f.line + "」", "red"); }, 200);
+  render(topbar(STAGES[R.stage].n + "　大将戦") + stageBar() + `<div class="foe"><div class="av boss">${portrait(f.name, "", R.stage)}</div><div class="nm">${esc(f.name)}<small>${esc(f.desc)}</small></div></div>
   <div class="story"><span class="who">${esc(f.name)}</span>「${esc(f.line)}」</div>` + heroBox() + `<button class="btn red" data-a="fight">いざ、決戦</button>`);
   SFX.drum();
 }
@@ -961,18 +1093,21 @@ let LOG = [];
 function drawBattle(newLines) {
   if (newLines) LOG = LOG.concat(newLines).slice(-5);
   const e = eff(), f = B.f;
-  render(topbar(B.f.boss ? "大将戦" : (B.f.kind === "elite" ? "精鋭戦" : "合戦")) + `<div class="foe"><div class="av ${f.boss ? "boss" : ""}" id="foeAv">${f.kan}</div><div class="nm">${esc(f.name)}<small>${esc(f.desc)}</small></div></div>
+  const am = (R.h.key === "shoha" && B.turn < 2 ? 1.5 : 1) * B.kuniku;
+  const estA = Math.max(Math.round(e.atk * am * .2), Math.round(e.atk * am - f.def * (1 - e.pierce) * .6)), estP = Math.round(e.int * 1.35), estU = Math.round(Math.max(estA, Math.max(e.atk, e.int) * am - f.def * .6) * e.ult);
+  const estIn = Math.max(Math.round(f.atk * .15), Math.round(f.atk * (B.strongNext ? 2.2 : 1) - e.def * .55)), estG = Math.round(estIn * .4);
+  render(topbar(B.f.boss ? "大将戦" : (B.f.kind === "elite" ? "精鋭戦" : "合戦")) + `<div class="foe"><div class="av ${f.boss ? "boss" : ""}" id="foeAv">${portrait(f.name, "", R.stage)}</div><div class="nm">${esc(f.name)}<small>${esc(f.desc)}</small></div></div>
   <div class="bar e"><i style="width:${Math.round(f.hp / f.max * 100)}%"></i></div><div style="font-size:11px;color:var(--sub);text-align:center">敵の体力 ${f.hp} / ${f.max}</div>
   <div class="warn">${B.strongNext && !B.sleep ? "⚠ 次は強攻撃！（守るなら今）" : B.sleep ? "敵は動けない" : ""}</div>
   <div class="log" id="log">${LOG.map(([c, t]) => `<p class="${c}">${esc(t)}</p>`).join("")}</div>
   ${heroBox()}
   <div style="font-size:11px;color:var(--sub);margin-top:6px">必殺ゲージ ${B.g}/${e.gauge}</div><div class="bar g"><i style="width:${B.g / e.gauge * 100}%"></i></div>
   <div class="cmds">
-   <button class="cmd" data-a="c" data-c="atk">攻撃<small>武力で斬る</small></button>
-   <button class="cmd" data-a="c" data-c="plan" ${B.cd ? "disabled" : ""}>計略<small>${B.cd ? "あと" + B.cd + "ターン" : "知力・守り無視"}</small></button>
-   <button class="cmd" data-a="c" data-c="duel">一騎打ち<small>${Math.round(e.duel * 100)}%で大ダメージ</small></button>
-   <button class="cmd" data-a="c" data-c="guard">防御<small>被ダメ60%減・ゲージ+2</small></button>
-   <button class="cmd ${B.g >= e.gauge ? "ult" : ""}" data-a="c" data-c="ult" ${B.g >= e.gauge ? "" : "disabled"}>必殺<small>${esc(R.h.ult)}</small></button>
+   <button class="cmd" data-a="c" data-c="atk">攻撃<small>武力 約${estA}</small></button>
+   <button class="cmd" data-a="c" data-c="plan" ${B.cd ? "disabled" : ""}>計略<small>${B.cd ? "あと" + B.cd + "ターン" : "知力 約" + estP + "（守り無視）"}</small></button>
+   <button class="cmd" data-a="c" data-c="duel">一騎打ち<small>${Math.round(e.duel * 100)}%で 約${Math.round(estA * 2.3)}</small></button>
+   <button class="cmd" data-a="c" data-c="guard">防御<small>受ける約${estIn}→${estG}</small></button>
+   <button class="cmd ${B.g >= e.gauge ? "ult" : ""}" data-a="c" data-c="ult" ${B.g >= e.gauge ? "" : "disabled"}>必殺<small>約${estU}</small></button>
    <button class="cmd" data-a="c" data-c="flee">撤退<small>遠征を終える</small></button>
   </div>
   <div class="row" style="margin-top:8px"><button class="btn dark" data-a="auto">${AUTO ? "オート中（押すと手動）" : "オートで戦う"}</button></div>`);
@@ -988,11 +1123,17 @@ async function doTurn(cmd) {
   if (BUSY || !B || B.out) return; BUSY = 1;
   const L = turn(cmd);
   if (!SIM) {
-    if (cmd === "ult") { SFX.ult(); thunder(); cutin(R.h.kan, R.h.ult, R.h.name + "　必殺", R.h.rar === "UR" || R.h.rar === "EX" ? "rainbow" : "gold"); buzz([60, 30, 120]); await sleep(1150); slash(4); }
+    if (cmd === "ult") { SFX.ult(); thunder(); cutin(R.h.name, R.h.ult, R.h.name + "　必殺", R.h.rar === "UR" || R.h.rar === "EX" ? "rainbow" : "gold"); buzz([60, 30, 120]); await sleep(1150); slash(4); }
     else if (cmd === "plan") { cutin("策", "計略", R.h.name + "の策が決まる", "blue"); await sleep(650); }
-    else if (cmd === "duel") { cutin(R.h.kan, "一騎打ち", L.some(x => /勝った/.test(x[1])) ? "勝負あり！" : "……押し負けた", "red"); await sleep(750); }
+    else if (cmd === "duel") { cutin(R.h.name, "一騎打ち", L.some(x => /勝った/.test(x[1])) ? "勝負あり！" : "……押し負けた", "red"); await sleep(750); }
     const fx = B.fxs || [];
     for (const [who, v, cls, tag] of fx.filter(x => x[0] === "foe")) { floatNum("foe", (tag ? tag + " " : "") + v, cls); if (cls === "c" || cls === "u") { slash(cls === "u" ? 3 : 2); SFX.crit(); shake(); } else SFX.hit(); await sleep(140); }
+    // 記録：最大ダメージ
+    const best = Math.max(0, ...fx.filter(x => x[0] === "foe").map(x => x[1]));
+    if (best > (R.maxDmg || 0)) R.maxDmg = best;
+    S.rec = S.rec || {};
+    if (best > ((S.rec.maxDmg || {}).v || 0)) { const how = cmd === "ult" ? "必殺「" + R.h.ult + "」" : { atk: "攻撃", plan: "計略", duel: "一騎打ち", guard: "防御" }[cmd] || ""; const first = !S.rec.maxDmg; S.rec.maxDmg = { v: best, who: R.h.name, how, att: S.att }; save(); if (!first && best >= 300) setTimeout(() => cutin(R.h.name, "最大ダメージ更新", best + "（" + how + "）", "rainbow"), 500); }
+    if (cmd === "ult") { S.rec.ult = (S.rec.ult || 0) + 1; }
     drawBattle(L);
     for (const [who, v] of fx.filter(x => x[0] === "me")) { await sleep(180); floatNum("me", "-" + v, "me"); SFX.hurt(); shake(); }
   }
@@ -1004,7 +1145,7 @@ async function endBattle() {
   const out = B.out, f = B.f;
   if (out === "win") {
     winBattle(); SFX.win();
-    if (!SIM) { const av = $("foeAv"), a = av.getBoundingClientRect(); av.insertAdjacentHTML("beforeend", '<span class="stamp">討取</span>'); burst(a.left + a.width / 2, a.top + a.height / 2, f.boss ? 160 : 60, f.boss ? ["#ffd24d", "#fff", "#e04a3c"] : ["#ffd24d", "#fff", "#e04a3c"], 1.1); buzz(f.boss ? [80, 40, 160] : 40); if (f.boss) { thunder(); setTimeout(() => cutin(f.kan, "討ち取った！", f.name + "を破る", "red"), 300); } }
+    if (!SIM) { const av = $("foeAv"), a = av.getBoundingClientRect(); av.insertAdjacentHTML("beforeend", '<span class="stamp">討取</span>'); burst(a.left + a.width / 2, a.top + a.height / 2, f.boss ? 160 : 60, f.boss ? ["#ffd24d", "#fff", "#e04a3c"] : ["#ffd24d", "#fff", "#e04a3c"], 1.1); buzz(f.boss ? [80, 40, 160] : 40); if (f.boss) { thunder(); setTimeout(() => cutin(f.name, "討ち取った！", f.name + "を破る", "red"), 300); } }
     await sleep(f.boss ? 1400 : 700);
     if (f.kind === "ura") { uraWin(); return; }
     if (f.boss) { stageClear(); return; }
@@ -1049,7 +1190,7 @@ ACT.next = () => train();
 function clearAll() {
   S.clears++; if (R.h.rar === "N" || R.h.name === "黄天の使徒") title("名もなき英雄"); if (R.h.name === "鬼神呂布") title("鬼神"); save();
   if (SIM) return;
-  SFX.win(); thunder(); cutin(R.h.kan, "天下統一", R.h.name + "の名は千年の後まで", "rainbow"); burst(innerWidth / 2, innerHeight / 3, 220, RAINBOW, 1.5); setTimeout(() => burst(innerWidth * .25, innerHeight * .4, 120, RAINBOW, 1.2), 600); setTimeout(() => burst(innerWidth * .75, innerHeight * .4, 120, RAINBOW, 1.2), 1100);
+  SFX.win(); thunder(); cutin(R.h.name, "天下統一", R.h.name + "の名は千年の後まで", "rainbow"); burst(innerWidth / 2, innerHeight / 3, 220, RAINBOW, 1.5); setTimeout(() => burst(innerWidth * .25, innerHeight * .4, 120, RAINBOW, 1.2), 600); setTimeout(() => burst(innerWidth * .75, innerHeight * .4, 120, RAINBOW, 1.2), 1100);
   render(topbar() + `<div class="res"><div class="big" style="font-size:52px">天下統一</div><p class="lead">${esc(R.h.name)}の名は、千年の後まで語り継がれる。</p></div>` + heroBox() + `
   <div class="h2">これからどうする？</div><div class="opts">
   <button class="opt t3" data-a="rule"><span class="ic">治</span><span><b>天下を治める</b><small>ここで遠征を終える（記録に残る）</small></span></button>
@@ -1059,7 +1200,7 @@ ACT.rule = () => result("clear");
 ACT.uraGo = () => { R.ura = 0; R.stage = 4; heal(1); uraIntro(); };
 function uraIntro() {
   startBattle("ura"); const f = B.f;
-  render(topbar("裏の戦 " + (R.ura + 1) + "/2") + `<div class="foe"><div class="av boss">${f.kan}</div><div class="nm">${esc(f.name)}<small>${esc(f.desc)}</small></div></div><div class="story"><span class="who">${esc(f.name)}</span>「${esc(f.line)}」</div>` + heroBox() + `<button class="btn red" data-a="fight">挑む</button>`);
+  render(topbar("裏の戦 " + (R.ura + 1) + "/2") + `<div class="foe"><div class="av boss">${portrait(f.name, "", R.stage)}</div><div class="nm">${esc(f.name)}<small>${esc(f.desc)}</small></div></div><div class="story"><span class="who">${esc(f.name)}</span>「${esc(f.line)}」</div>` + heroBox() + `<button class="btn red" data-a="fight">挑む</button>`);
 }
 function uraWin() {
   title(R.ura === 0 ? "七縦七擒" : "仙界の門"); S.ura = Math.max(S.ura, R.ura + 1); save();
@@ -1086,6 +1227,15 @@ function result(kind) {
   // 熟練度
   const bn = baseName(R.h.name), before = masLv(bn); S.mas = S.mas || {}; S.mas[bn] = (S.mas[bn] || 0) + st + 1 + (clear ? 6 : 0);
   const after = masLv(bn); if (after >= 5) title("熟練の将"); if (after >= 10) title("極めし者");
+  // 記録
+  const rc = S.rec = S.rec || {}, news = [];
+  const pw0 = power();
+  if (R.kills > (rc.runKills || 0)) { rc.runKills = R.kills; news.push("最多討ち取り " + R.kills); }
+  if (pw0 > (rc.power || 0)) { rc.power = pw0; rc.powerWho = R.h.name; news.push("最高戦力 " + pw0); }
+  if (clear && (!rc.fastest || S.att < rc.fastest)) { rc.fastest = S.att; }
+  if (clear && (R.trial || 0) >= (rc.trialBest ?? -1)) { rc.trialBest = R.trial || 0; }
+  if (kind === "ura") rc.uraWho = R.h.name;
+  if ((R.maxDmg || 0) >= ((rc.maxDmg || {}).v || 0) && R.maxDmg) news.push("最大ダメージ " + R.maxDmg);
   // 試練
   let trialUp = 0;
   if (clear) { if ((R.trial || 0) >= 5) title("試練の五"); if ((R.trial || 0) >= 10) title("試練の十"); if ((R.trial || 0) >= (S.trialMax || 0) && (S.trialMax || 0) < 10) { S.trialMax = (S.trialMax || 0) + 1; trialUp = 1; } }
@@ -1097,12 +1247,13 @@ function result(kind) {
   <div class="panel" style="text-align:center"><div style="font-size:12px;color:var(--sub)">獲得した天命ポイント</div><div id="gainNum" style="font-family:var(--min);font-size:44px;color:var(--gold);line-height:1.2">+0</div>
   <div style="font-size:11px;color:var(--sub)">到達${st * 20}＋討ち取り${R.kills * 3}＋絆${combos * 5}${clear ? "＋天下統一150" : ""}${R.ura ? "＋裏の戦" + R.ura * 100 : ""}${mult > 1 ? "　×" + mult.toFixed(2) + (dailyFirst ? "（今日の天命2倍）" : "") : ""}</div>
   <div style="font-size:13px;margin-top:6px">${esc(bn)}の熟練度 Lv${after}${after > before ? ` <b style="color:var(--gold)">↑ Lv${before}→${after}</b>` : ""}${trialUp ? `<br><b style="color:#ff9de0">天命の試練${S.trialMax}が開いた！</b>` : ""}</div></div>
+  <div class="panel"><div class="rec"><span>この遠征の最大ダメージ</span><b>${R.maxDmg || 0}</b></div><div class="rec"><span>討ち取った敵</span><b>${R.kills}</b></div>${news.length ? `<p class="note" style="color:var(--gold);font-weight:900">🏆 自己ベスト更新：${news.map(esc).join("・")}</p>` : ""}</div>
   <p class="note">称号 ${got}/${TITLES.length}</p>
   <button class="btn" data-a="shop">軍議所で強化する（${S.pts}pt）</button>
   <button class="btn red" data-a="go">もう一度出陣する（${S.att + 1}回目）</button>
   <div class="row"><button class="btn dark" data-a="share">Xでシェア</button><button class="btn dark" data-a="home">ホームへ</button></div>`);
   countUp($("gainNum"), gain, "+"); if (gain >= 100) setTimeout(() => { burst(innerWidth / 2, innerHeight * .55, 60, ["#ffd24d", "#fff"], 1); SFX.rar("SR"); }, 1200 / SPD);
-  if (after > before) setTimeout(() => cutin(R.h.kan, "熟練 Lv" + after, bn + "の全能力+" + after * 3 + "%", "gold"), 1600 / SPD);
+  if (after > before) setTimeout(() => cutin(R.h.name, "熟練 Lv" + after, bn + "の全能力+" + after * 3 + "%", "gold"), 1600 / SPD);
   ACT.share = () => { const t = `三国ドパ伝 ${S.att}回目の挑戦\n${R.h.name}で「${reached}」まで到達（戦力${pw}）\n#三国ドパ伝`; open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(t) + "&url=" + encodeURIComponent(location.href.split("?")[0]), "_blank", "noopener"); };
 }
 
@@ -1113,11 +1264,15 @@ ACT.zt = b => { ZT = b.dataset.t; zukan(); };
 function zukan() {
   const all = GEN.concat(Object.values(EVO));
   let body = "";
-  if (ZT === "gen") body = `<p class="note">出会った武将 ${all.filter(g => S.seen[g[0]]).length}/${all.length}（★は主将にした武将）</p><div class="zk">${all.map(g => S.seen[g[0]] ? `<div class="r-${g[2]}" style="--rc:${RCOL[g[2]]}"><b>${g[1]}</b>${esc(g[0])}${S.used[g[0]] ? "★" : ""}<br><span style="color:${RCOL[g[2]]}">${g[2]}</span>${masLv(g[0]) && !EVOBASE[g[0]] ? `<span style="color:var(--gold)">熟${masLv(g[0])}</span>` : ""}</div>` : `<div class="no"><b>？</b>？？？</div>`).join("")}</div><p class="note">進化する武将がいるらしい。覚醒の修行がカギ……</p>`;
+  if (ZT === "gen") body = `<p class="note">出会った武将 ${all.filter(g => S.seen[g[0]]).length}/${all.length}（★は主将にした武将）</p><div class="zk">${all.map(g => S.seen[g[0]] ? `<div class="r-${g[2]}" style="--rc:${RCOL[g[2]]}"><span class="zp">${portrait(g[0])}</span>${esc(g[0])}${S.used[g[0]] ? "★" : ""}<br><span style="color:${RCOL[g[2]]}">${g[2]}</span>${masLv(g[0]) && !EVOBASE[g[0]] ? `<span style="color:var(--gold)">熟${masLv(g[0])}</span>` : ""}</div>` : `<div class="no"><b>？</b>？？？</div>`).join("")}</div><p class="note">進化する武将がいるらしい。覚醒の修行がカギ……</p>`;
   else if (ZT === "foe") { const fs = [...new Set(STAGES.flatMap(s => [...s.foes, s.elite, s.boss[0]]).concat(["孫劉連合軍", "諸葛亮"], URA.map(u => u.n)))]; body = `<div class="zk">${fs.map(n => S.foes[n] ? `<div><b>敵</b>${esc(n)}</div>` : `<div class="no"><b>？</b>？？？</div>`).join("")}</div>`; }
+  else if (ZT === "rec") { const rc = S.rec || {}, md = rc.maxDmg; const row = (l, v, sub) => `<div class="rec"><span>${l}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b></div>`;
+    const top = Object.entries(S.mas || {}).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    body = row("最大ダメージ", md ? md.v : "—", md ? `${esc(md.who)}の${esc(md.how)}（${md.att}回目の挑戦）` : "") + row("1回の遠征の最多討ち取り", rc.runKills || 0) + row("最高戦力", rc.power || 0, rc.powerWho ? esc(rc.powerWho) : "") + row("最短の天下統一", rc.fastest ? rc.fastest + "回目" : "—") + row("天下統一した最高の試練", rc.trialBest != null ? (rc.trialBest ? "試練" + rc.trialBest : "通常") : "—") + row("天下統一の回数", S.clears) + row("挑戦の回数", S.att) + row("累計の討ち取り", rc.kills || 0) + row("必殺を放った回数", rc.ult || 0) + row("累計の天命ポイント", S.ptsAll || 0)
+      + `<div class="mh" style="font-family:var(--min);color:var(--gold);margin-top:10px">熟練度の高い武将</div>` + (top.length ? top.map(([n, x]) => `<div class="mm"><span class="k" style="width:36px;height:36px;border-radius:8px;overflow:hidden">${portrait(n)}</span><span style="flex:1">${esc(n)}</span><b style="color:var(--gold)">Lv${masLv(n)}</b></div>`).join("") : '<p class="note">まだありません</p>'); }
   else if (ZT === "kizuna") { const got = S.combo || {}; body = `<p class="note">発動した絆 ${COMBOS.filter(c => got[c[0]]).length}/${COMBOS.length}（主将が顔ぶれに入っているときに発動）</p>` + COMBOS.map(c => `<div class="ttl ${got[c[0]] ? "" : "no"}">${got[c[0]] ? "🤝 " : "　 "}${esc(c[0])}<small>${esc(c[1].join("・"))}（${c[2]}人以上）：${esc(c[3])}</small></div>`).join(""); }
   else body = TITLES.map(([n, d]) => `<div class="ttl ${S.ttl[n] ? "" : "no"}">${S.ttl[n] ? "🏅 " : "　 "}${esc(n)}<small>${esc(d)}</small></div>`).join("");
-  render(topbar() + `<div class="h2">図鑑・称号</div><div class="tabs"><button class="${ZT === "gen" ? "on" : ""}" data-a="zt" data-t="gen">武将</button><button class="${ZT === "foe" ? "on" : ""}" data-a="zt" data-t="foe">敵</button><button class="${ZT === "kizuna" ? "on" : ""}" data-a="zt" data-t="kizuna">絆</button><button class="${ZT === "ttl" ? "on" : ""}" data-a="zt" data-t="ttl">称号</button></div><div class="panel">${body}</div><button class="btn dark" data-a="home">もどる</button>`);
+  render(topbar() + `<div class="h2">図鑑・称号</div><div class="tabs"><button class="${ZT === "gen" ? "on" : ""}" data-a="zt" data-t="gen">武将</button><button class="${ZT === "foe" ? "on" : ""}" data-a="zt" data-t="foe">敵</button><button class="${ZT === "kizuna" ? "on" : ""}" data-a="zt" data-t="kizuna">絆</button><button class="${ZT === "ttl" ? "on" : ""}" data-a="zt" data-t="ttl">称号</button><button class="${ZT === "rec" ? "on" : ""}" data-a="zt" data-t="rec">記録</button></div><div class="panel">${body}</div><button class="btn dark" data-a="home">もどる</button>`);
 }
 ACT.help = () => render(topbar() + `<div class="h2">遊び方</div><div class="panel read">
 <h3>1. 武将ガチャ</h3>3〜5人の候補から、主将を1人選びます。光るカードはレアの予感。SSR以上がいると「天命の太鼓」が鳴ります。遊ぶほど候補が増えます（虎牢関を越えると4人、天下統一で5人）。
@@ -1164,7 +1319,10 @@ if (SIM) {
   // 確認用：?test=gacha / train / map / battle / event / result
   const t = location.search.match(/test=(\w+)/)[1];
   S.snd = 0;
-  if (t === "flow") {
+  if (t === "gallery") {
+    const names = [...GEN.map(g => g[0]), ...Object.keys(EVO), "張角", "董卓", "袁紹", "南蛮王 孟獲", "仙人 左慈", "西涼の騎兵"];
+    app.innerHTML = `<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px">${names.map(n => `<div style="text-align:center;font-size:10px"><div style="aspect-ratio:1;border-radius:8px;overflow:hidden">${portrait(n, "", 1)}</div>${esc(n)}</div>`).join("")}</div>`;
+  } else if (t === "flow") {
     SPD = 50; S.snd = 0;
     (async () => {
       const W = ms => new Promise(r => setTimeout(r, ms));
