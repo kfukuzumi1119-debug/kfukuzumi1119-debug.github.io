@@ -215,6 +215,11 @@ footer{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--
 body::before{display:none}
 .bgl{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(13,12,16,.55),rgba(13,12,16,.93) 46%,#0d0c10 80%),var(--img) 50% 0/auto 62vh no-repeat #0d0c10;transition:opacity .9s ease;opacity:0}
 .bgl.on{opacity:1}
+.scene.vs{height:min(27svh,200px);min-height:150px;margin-top:6px}
+.scene.vs .meF{height:80%}.scene.vs .foeF{height:96%}
+.vsx{position:absolute;z-index:3;left:50%;bottom:10px;transform:translateX(-50%) skewX(-8deg);font-family:var(--min);font-weight:800;font-size:34px;color:#fff;text-shadow:0 0 10px #e0523f,0 2px 0 #000;letter-spacing:.04em}
+.panel.mini{padding:8px 10px}.panel.mini .n{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--sub)}.panel.mini .n b{font-size:15px;color:var(--ink)}.panel.mini .n b small{font-size:11px;color:var(--rc);margin-left:5px}
+.panel.mini .stats{margin-top:6px}.panel.mini .subs{margin-top:6px}
 </style>
 </head>
 <body>
@@ -905,6 +910,14 @@ const heroBox = () => {
   ${R.subs.length || e.combos.length ? `<div class="subs">${R.subs.map(s => `<span>副将 ${esc(s.name)}</span>`).join("")}${e.combos.map(c => `<span style="color:var(--gold);border-color:var(--gold)" title="${esc(c[3])}">絆 ${esc(c[0])}</span>`).join("")}</div>` : ""}
   ${R.items.length ? `<div class="items">名品：${R.items.map(esc).join("・")}</div>` : ""}</div>`;
 };
+// 対戦前：戦場に両軍の武将を並べる（1画面に収める）
+const vsScene = (f, extra) => `<div class="scene vs"><div class="hd"><div class="n">${esc(f.name)}<span>体力 ${fmt(f.max || f.hp)}・攻撃 ${fmt(f.atk)}</span></div><small>${esc(f.desc)}${extra ? "　" + esc(extra) : ""}</small></div><div class="fig foeF boss">${portrait(f.name)}</div><div class="fig meF">${portrait(R.h.name)}</div><div class="vsx">VS</div></div>`;
+const miniHero = () => {
+  const e = eff(), h = R.h;
+  return `<div class="panel mini r-${h.rar}"><div class="n"><b>${esc(h.name)}<small>${h.rar}・${h.fac}</small></b><span>体力 ${fmt(R.hp)} / ${fmt(e.hpm)}</span></div><div class="bar"><i style="width:${Math.round(R.hp / e.hpm * 100)}%"></i></div>
+  <div class="stats"><div>武力<b>${fmt(e.atk)}</b></div><div>統率<b>${fmt(e.def)}</b></div><div>知力<b>${fmt(e.int)}</b></div><div>会心<b>${Math.round(e.crit)}%</b></div><div>戦力<b>${fmt(power())}</b></div></div>
+  ${R.subs.length || e.combos.length ? `<div class="subs">${R.subs.map(s => `<span>副将 ${esc(s.name)}</span>`).join("")}${e.combos.map(c => `<span style="color:var(--gold);border-color:var(--gold)">絆 ${esc(c[0])}</span>`).join("")}</div>` : ""}</div>`;
+};
 const stageBar = () => `<div class="stagebar">${STAGES.map((s, i) => `<span class="${i < R.stage ? "done" : i === R.stage ? "now" : ""}">${s.n.replace("の戦い", "")}</span>`).join("")}</div>`;
 
 /* ---- 設定 ---- */
@@ -1098,7 +1111,7 @@ ACT.rebirthGo = b => { if (!fateGain()) return; if (!b.dataset.armed) { b.datase
 ACT.towerGo = () => { R.tower = 1; R.stage = 4; heal(1); mapScreen("体力が全回復した"); };
 function towerScreen(msg) {
   startBattle("tower"); const f = B.f;
-  render(topbar(`無限の戦 第${R.tower}陣`) + `<div class="h2">第${R.tower}陣</div><p class="note">${esc(msg || "")}　最高 第${S.towerBest || 0}陣</p><div class="bigp sm">${portrait(f.name)}</div><div class="story"><span class="who">${esc(f.name)}</span>　体力 ${fmt(f.hp)}・攻撃 ${fmt(f.atk)}<br><small style="color:var(--sub)">${esc(f.desc)}。5陣ごとに大将が出て、神以上も狙える装備を落とす</small></div>` + heroBox() + `<button class="btn red" data-a="fight">挑む</button><button class="btn dark" data-a="towerEnd">引き上げる（戦果はすべて持ち帰る）</button>`);
+  render(topbar(`無限の戦 第${R.tower}陣`) + `<p class="note">${esc(msg ? msg + "　" : "")}最高 第${S.towerBest || 0}陣・5陣ごとに大将（神以上の装備も落とす）</p>` + vsScene(f) + miniHero() + `<button class="btn red" data-a="fight">挑む</button><button class="btn dark" data-a="towerEnd">引き上げる（戦果はすべて持ち帰る）</button>`);
 }
 ACT.towerEnd = () => result("tower");
 function towerWin() { S.towerBest = Math.max(S.towerBest || 0, R.tower); if (R.tower >= 10) title("千里行"); if (R.tower >= 50) title("無窮"); R.tower++; heal(.12); save(); }
@@ -1265,8 +1278,7 @@ ACT.ev = b => { const c = EV.c[+b.dataset.i], m = c[2](); SFX.tap(); R.hp = Math
 function bossIntro() {
   startBattle("boss");
   const f = B.f;
-  render(topbar(STAGES[R.stage].n + "　大将戦") + stageBar() + `<div class="h2">${esc(f.name)}</div><div class="bigp sm">${portrait(f.name)}</div>
-  <div class="story"><span class="who">${esc(f.name)}</span>「${esc(f.line)}」<small>${esc(f.desc)}</small></div>` + heroBox() + `<button class="btn red" data-a="fight">いざ、決戦</button>`);
+  render(topbar(STAGES[R.stage].n + "　大将戦") + stageBar() + vsScene(f) + `<div class="story"><span class="who">${esc(f.name)}</span>「${esc(f.line)}」</div>` + miniHero() + `<button class="btn red" data-a="fight">いざ、決戦</button>`);
   SFX.drum();
 }
 ACT.fight = () => battleScreen(null, true);
@@ -1401,7 +1413,7 @@ ACT.rule = () => result("clear");
 ACT.uraGo = () => { R.ura = 0; R.stage = 4; heal(1); uraIntro(); };
 function uraIntro() {
   startBattle("ura"); const f = B.f;
-  render(topbar("裏の戦 " + (R.ura + 1) + "/2") + `<div class="h2">${esc(f.name)}</div><div class="bigp sm">${portrait(f.name)}</div><div class="story"><span class="who">${esc(f.name)}</span>「${esc(f.line)}」<small>${esc(f.desc)}</small></div>` + heroBox() + `<button class="btn red" data-a="fight">挑む</button>`);
+  render(topbar("裏の戦 " + (R.ura + 1) + "/2") + vsScene(f) + `<div class="story"><span class="who">${esc(f.name)}</span>「${esc(f.line)}」</div>` + miniHero() + `<button class="btn red" data-a="fight">挑む</button>`);
 }
 function uraWin() {
   title(R.ura === 0 ? "七縦七擒" : "仙界の門"); S.ura = Math.max(S.ura, R.ura + 1); save();
@@ -1582,7 +1594,7 @@ if (META) { // 長く遊んだときの伸び方を見る：?sim=1&meta=回数
       pd(); await W(1500); const t2 = B.turn; await W(1500); const t3 = B.turn;
       document.title = "AUTO on=" + on + " off=" + AUTO + " turnsWhileOn=" + t1 + " afterOff=" + (t3 - t2) + " btn=" + app.querySelector('[data-a="auto"]').textContent;
     })();
-  } else if (t === "boss" || t === "bossb" || t === "mapv") { newRun("関羽"); addSub("張飛"); addSub("劉備"); addSub("趙雲"); addItem("赤兎馬"); addItem("青龍偃月刀"); R.stage = 2; R.step = 2; if (t === "mapv") mapScreen(); else { bossIntro(); if (t === "bossb") { ACT.fight(); turn("atk"); drawBattle([["c", "会心！ 関羽の攻撃！ 312のダメージ"], ["d", "強攻撃！ 敵の攻撃 88のダメージ"]]); } } setTimeout(() => document.title = "H " + document.documentElement.scrollHeight + " / " + innerHeight + " w" + innerWidth + " :: " + [...app.children].map(e => (e.id || e.className.split(" ")[0] || e.tagName) + "=" + Math.round(e.getBoundingClientRect().height)).join(" "), 300);
+  } else if (t === "boss" || t === "bossb" || t === "mapv" || t === "tower") { newRun("関羽"); addSub("張飛"); addSub("劉備"); addSub("趙雲"); addItem("赤兎馬"); addItem("青龍偃月刀"); R.stage = 2; R.step = 2; if (t === "mapv") mapScreen(); else if (t === "tower") { R.tower = 7; towerScreen("体力が回復した"); } else { bossIntro(); if (t === "bossb") { ACT.fight(); turn("atk"); drawBattle([["c", "会心！ 関羽の攻撃！ 312のダメージ"], ["d", "強攻撃！ 敵の攻撃 88のダメージ"]]); } } setTimeout(() => document.title = "H " + document.documentElement.scrollHeight + " / " + innerHeight + " w" + innerWidth + " :: " + [...app.children].map(e => (e.id || e.className.split(" ")[0] || e.tagName) + "=" + Math.round(e.getBoundingClientRect().height)).join(" "), 300);
   } else if (t === "lucky") { S.pts = 20000; S.up = {}; shop(); setTimeout(() => app.querySelector('[data-n="9999"]').click(), 300); setTimeout(() => { document.title = "LUCKY pts=" + S.pts + " lv=" + sumUp() + " reel=" + $("reel").textContent; }, 3500);
   } else if (t === "qall") { S.day = { d: today(), done: {}, go: 5, kill: 40, boss: 9, ult: 20 }; S.rec = { kills: 500, ult: 100 }; S.cnt = { boss: 50, drop: 100 }; S.clears = 3; quest(); const n = claimable(); setTimeout(() => app.querySelector('[data-a="qAll"]').click(), 300); setTimeout(() => { document.title = "QALL before=" + n + " after=" + claimable() + " pts=" + S.pts + " msg=" + app.querySelector(".note").textContent; }, 1500);
   } else if (t === "bigcut") { S.fx = 3; home(); S.spd = SPD = 1; const st = document.createElement("style"); st.textContent = "#big,#big *,#big *::before{animation-delay:-450ms!important;animation-play-state:paused!important}"; document.head.appendChild(st); bigCut("関羽", "青龍偃月", "必殺", "gold", 1300);
