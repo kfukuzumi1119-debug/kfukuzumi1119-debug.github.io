@@ -161,10 +161,49 @@ footer{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--
 @media (prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;transition:none!important}}
 .cards.c4 .card .f,.cards.c5 .card:nth-child(n+4) .f{--k:76%;--t:39%}
 .zp{overflow:hidden;--k:124%;--t:50%}
+
+/* ===== 派手な演出 ===== */
+#flash{position:fixed;inset:0;z-index:65;pointer-events:none;opacity:0;background:var(--fl,#fff)}
+#flash.on{animation:flx var(--fd,.45s) ease-out}
+@keyframes flx{0%{opacity:0}12%{opacity:var(--fo,.5)}100%{opacity:0}}
+.shk{animation:shk2 var(--sd,.35s) linear}
+@keyframes shk2{10%{transform:translate(-9px,4px)}25%{transform:translate(8px,-5px)}40%{transform:translate(-6px,-3px)}55%{transform:translate(5px,4px)}70%{transform:translate(-3px,2px)}85%{transform:translate(2px,-1px)}}
+#big{position:fixed;inset:0;z-index:68;pointer-events:none;display:none;overflow:hidden}
+#big.on{display:block}
+#big .bd{position:absolute;left:-20%;right:-20%;top:50%;height:min(50vh,380px);background:linear-gradient(90deg,transparent,var(--bc) 16%,var(--bc) 84%,transparent);animation:bdin var(--bt) cubic-bezier(.2,.9,.3,1) forwards;overflow:hidden;border-block:3px solid var(--bg2)}
+#big .bd::before{content:"";position:absolute;inset:0 -80px;background:repeating-linear-gradient(90deg,transparent 0 26px,rgba(255,255,255,.2) 26px 28px,transparent 28px 64px);animation:spd .22s linear infinite}
+@keyframes spd{to{transform:translateX(-64px)}}
+@keyframes bdin{0%{transform:translateY(-50%) skewY(-7deg) scaleY(0)}10%{transform:translateY(-50%) skewY(-7deg) scaleY(1.08)}16%{transform:translateY(-50%) skewY(-7deg) scaleY(1)}85%{transform:translateY(-50%) skewY(-7deg) scaleY(1);opacity:1}100%{transform:translateY(-50%) skewY(-7deg) scaleY(0);opacity:0}}
+#big img{position:absolute;top:50%;height:min(62vh,500px);left:50%;filter:drop-shadow(0 0 20px var(--bg2));animation:bimg var(--bt) cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes bimg{0%{transform:translate(30%,-50%);opacity:0}12%{transform:translate(-66%,-50%);opacity:1}82%{transform:translate(-74%,-50%);opacity:1}100%{transform:translate(-130%,-50%);opacity:0}}
+#big .tx{position:absolute;right:4%;left:4%;top:50%;transform:translateY(-50%);text-align:right}
+#big.noimg .tx{text-align:center}
+#big .tx b{display:block;font-family:var(--min);font-weight:800;line-height:1.08;color:#fff;text-shadow:0 0 6px #000,0 0 28px var(--bg2),0 4px 0 rgba(0,0,0,.65);animation:btx var(--bt) ease-out forwards}
+#big .tx small{display:block;font-size:15px;font-weight:900;color:#fff;text-shadow:0 1px 4px #000,0 0 8px #000;margin-top:8px;animation:btx var(--bt) ease-out forwards}
+@keyframes btx{0%{transform:scale(2.8);opacity:0}13%{transform:scale(.92);opacity:1}19%{transform:scale(1)}85%{opacity:1}100%{opacity:0;transform:scale(1.06)}}
+#big.rainbow .tx b{background:linear-gradient(90deg,#ff5d7a,#ffbe4d,#fff35c,#62ff9a,#4dd2ff,#9a7bff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 #000) drop-shadow(0 0 14px rgba(255,255,255,.55))}
+.card.tease .in{animation:tease .6s linear}
+@keyframes tease{0%,100%{transform:none}10%{transform:translate(-3px,1px) rotate(-2deg)}20%{transform:translate(3px,-1px) rotate(2deg)}30%{transform:translate(-4px,0) rotate(-3deg) scale(1.04)}40%{transform:translate(4px,1px) rotate(3deg) scale(1.06)}50%{transform:translate(-5px,-1px) rotate(-3deg) scale(1.08)}60%{transform:translate(5px,0) rotate(3deg) scale(1.1)}80%{transform:scale(1.12)}}
+.card.tease.glow-UR .b{animation:urg .3s linear infinite}.card.tease.glow-SSR .b{box-shadow:0 0 30px 8px #ffd56b}
+@keyframes urg{0%{box-shadow:0 0 30px 8px #ff5d7a}33%{box-shadow:0 0 30px 8px #fff35c}66%{box-shadow:0 0 30px 8px #4dd2ff}100%{box-shadow:0 0 30px 8px #ff5d7a}}
+.card.glow-UR .b{animation:urg 1.2s linear infinite}.card.glow-SSR .b{animation:ssg 1s ease-in-out infinite}
+@keyframes ssg{50%{box-shadow:0 0 24px 4px #ffd56bcc}}
+.dmg.c{font-size:34px}.dmg.u{font-size:50px;color:#fff1b8;text-shadow:0 0 4px #000,0 0 18px #ff9a3c,0 3px 0 #000;animation:dmgu 1.1s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes dmgu{0%{transform:translate(-50%,0) scale(2.6);opacity:0}15%{transform:translate(-50%,0) scale(.9);opacity:1}25%{transform:translate(-50%,0) scale(1.05)}75%{opacity:1}100%{transform:translate(-50%,-28px) scale(1);opacity:0}}
+.reel{font-family:var(--min);font-size:22px;text-align:center;padding:12px 6px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.4);min-height:60px;margin-top:6px;line-height:1.3}
+.reel small{display:block;font-family:var(--got);font-size:13px;font-weight:900;color:#ff9ae0}
+.reel.spin{color:#cfc6b6;animation:rl .12s linear infinite}
+@keyframes rl{50%{transform:translateY(-2px);filter:blur(.6px)}}
+.reel.hit{color:var(--gold);border-color:var(--gold);animation:rh .5s cubic-bezier(.2,1.6,.4,1)}
+.reel.jack{color:#fff;border-color:#ff9ae0;text-shadow:0 0 12px #ff9ae0;animation:rh .6s cubic-bezier(.2,1.6,.4,1),rj 1.2s linear infinite}
+@keyframes rh{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes rj{0%{box-shadow:0 0 18px #ff5d7a}33%{box-shadow:0 0 18px #fff35c}66%{box-shadow:0 0 18px #4dd2ff}100%{box-shadow:0 0 18px #ff5d7a}}
+.btn.claim{animation:ssg 1.2s ease-in-out infinite}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
+<div id="flash"></div><div id="big"><div class="bd"></div><img alt=""><div class="tx"><b></b><small></small></div></div>
 <div id="cut" role="status"><div id="cutK"></div><div><b id="cutT"></b><small id="cutS"></small></div></div>
 <div class="wrap" id="app"></div>
 <footer><a href="https://hibitool.com/">日々のツール（hibitool.com）</a></footer>
@@ -280,10 +319,11 @@ const URA = [
 ];
 
 /* ============ 保存 ============ */
-let S = { rec: {}, att: 0, clears: 0, ura: 0, best: 0, seen: {}, used: {}, foes: {}, ttl: {}, spd: 1, snd: 1, auto: 0, noSSR: 0, pts: 0, ptsAll: 0, up: {}, mas: {}, trial: 0, trialMax: 0, daily: {}, combo: {}, fx: 1, iron: 0, anima: 0, fate: 0, soul: {}, star: {}, eq: null, towerBest: 0, merit: {}, cnt: {} };
+let S = { rec: {}, att: 0, clears: 0, ura: 0, best: 0, seen: {}, used: {}, foes: {}, ttl: {}, spd: 1, snd: 1, auto: 0, noSSR: 0, pts: 0, ptsAll: 0, up: {}, mas: {}, trial: 0, trialMax: 0, daily: {}, combo: {}, fx: 3, fxv: 2, iron: 0, anima: 0, fate: 0, soul: {}, star: {}, eq: null, towerBest: 0, merit: {}, cnt: {} };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) S = Object.assign(S, s); } catch (e) {}
 const save = () => { if (SIM) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 SPD = S.spd || 1;
+if (S.fxv !== 2) { S.fxv = 2; if (S.fx) S.fx = 3; }
 
 /* ============ 称号 ============ */
 const TITLES = [
@@ -295,7 +335,8 @@ const TITLES = [
  ["天下無双", "URの武将を引く"], ["神引き", "SSR以上を2枚同時に引く"], ["覚醒", "修行で覚醒する"], ["進化", "武将が進化する"], ["桃園の誓い", "劉備・関羽・張飛をそろえる"],
  ["三顧の礼", "諸葛亮を副将に迎える"], ["連環の計", "貂蝉と出会う"], ["神医", "華佗と出会う"], ["九死に一生", "体力10%未満で勝つ"], ["博打うち", "一騎打ちで3回続けて勝つ"],
  ["火計の達人", "計略で敵を倒す"], ["一撃必殺", "必殺の一撃で9999以上のダメージ"], ["百戦錬磨", "100回挑戦する"], ["十度の挑戦", "10回挑戦する"], ["五十度の挑戦", "50回挑戦する"],
- ["鬼神", "鬼神呂布で天下を獲る"], ["絆", "はじめて絆を発動する"], ["五虎大将", "五虎大将の絆を発動する"], ["絆の大将", "絆を3つ同時に発動する"], ["絆の書", "絆を10種類発動する"], ["裏切りの因果", "曹操で曹操と戦う"], ["撤退の美学", "撤退を選ぶ"], ["宝物庫", "名品を4つ持つ"],
+ ["鬼神", "鬼神呂布で天下を獲る"], ["絆", "はじめて絆を発動する"], ["五虎大将", "五虎大将の絆を発動する"], ["絆の大将", "絆を3つ同時に発動する"], ["絆の書", "絆を10種類発動する"], ["裏切りの因果", "曹操で曹操と戦う"], ["撤退の美学", "撤退を選ぶ"], ["宝物庫", "名品を4つ持つ"],,
+ ["天命の寵児", "天命くじで5段上げの「天命」を引く"]
 ];
 /* ============ やり込み ============ */
 const fmt = n => { n = Math.round(n); return n >= 1e8 ? (n / 1e8).toFixed(n >= 1e10 ? 0 : 2) + "億" : n >= 1e5 ? (n / 1e4).toFixed(n >= 1e7 ? 0 : 1) + "万" : n.toLocaleString("ja-JP"); };
@@ -588,7 +629,7 @@ function heal(p) { R.hp = Math.min(eff().hpm, Math.round(R.hp + eff().hpm * p));
 function addItem(n) { if (!R.items.includes(n)) R.items.push(n); if (R.items.length >= 4) title("宝物庫"); comboTitles(); }
 function comboTitles() {
   const cs = activeCombos(R.h.name, R.subs, R.items);
-  for (const c of cs) { if (!S.combo) S.combo = {}; if (!S.combo[c[0]]) { S.combo[c[0]] = 1; save(); if (!SIM) { SFX.awake(); setTimeout(() => { thunder(); cutin(c[1].filter(x => [R.h.name, baseName(R.h.name), ...R.subs.map(s => s.name)].includes(x) && PT[x]).slice(0, 3), c[0], c[1].join("・") + "　" + c[3], "gold"); }, 250); } } }
+  for (const c of cs) { if (!S.combo) S.combo = {}; if (!S.combo[c[0]]) { S.combo[c[0]] = 1; save(); if (!SIM) { SFX.awake(); setTimeout(() => { thunder(); const m = c[1].find(x => x in IMG && [R.h.name, baseName(R.h.name), ...R.subs.map(s => s.name)].includes(x)); bigCut(m || R.h.name, "絆　" + c[0], c[3], "gold", 1200); rain(GOLDS, 25); cutin(c[1].filter(x => [R.h.name, baseName(R.h.name), ...R.subs.map(s => s.name)].includes(x) && PT[x]).slice(0, 3), c[0], c[1].join("・") + "　" + c[3], "gold"); }, 250); } } }
   if (cs.length) title("絆"); if (cs.some(c => c[0] === "桃園の誓い")) title("桃園の誓い"); if (cs.some(c => c[0] === "五虎大将")) title("五虎大将");
   if (cs.length >= 3) title("絆の大将");
   if (Object.keys(S.combo || {}).length >= 10) title("絆の書");
@@ -754,15 +795,15 @@ const SFX = {
 const buzz = p => { try { if (!SIM) navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 
 /* ============ 演出 ============
-   決まり：全画面を覆わない・白く光らせない。戦闘中は戦場の枠の中、それ以外は画面上の帯だけ */
-const FXN = ["なし", "ひかえめ", "しっかり"];
+   小さなお知らせは cutin（戦闘中は戦場の下の1行）。大事な場面は bigCut（全画面の帯＋顔＋大きな字）・flash・shake・rain。設定「ド派手」が既定、「ひかえめ」以下では bigCut/flash は出さない */
+const FXN = ["なし", "ひかえめ", "しっかり", "ド派手"];
 const FX = $("fx"), fx = FX.getContext("2d"); let parts = [], fxOn = false;
 function sizeFx() { FX.width = innerWidth; FX.height = innerHeight; }
 addEventListener("resize", sizeFx); sizeFx();
 // 火の粉（画面の部品より後ろに描く）
 function burst(x, y, n, colors, power = 1) {
-  if (SIM || !S.fx) return; n = Math.round(Math.min(60, n) * (S.fx === 2 ? .7 : .3));
-  for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = (Math.random() * 4 + 1) * power; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, r: Math.random() * 1.6 + .8, c: colors[i % colors.length], life: 30 + Math.random() * 25 }); }
+  if (SIM || !S.fx) return; n = Math.round(Math.min(80, n) * (S.fx === 3 ? 1.2 : S.fx === 2 ? .7 : .3));
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, v = (Math.random() * 4 + 1) * power; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, r: Math.random() * (S.fx === 3 ? 2.6 : 1.6) + .8, c: colors[i % colors.length], life: 30 + Math.random() * 25 }); }
   if (!fxOn) { fxOn = true; requestAnimationFrame(stepFx); }
 }
 function stepFx() {
@@ -781,6 +822,25 @@ function cutin(kan, bigT, small, color) {
   $("cutT").textContent = bigT; $("cutS").textContent = small || "";
   $("cut").className = color + " on"; clearTimeout(cutin.t); cutin.t = setTimeout(() => $("cut").classList.remove("on"), 1900);
 }
+const BC = { gold: ["rgba(150,100,20,.93)", "#ffd56b"], red: ["rgba(150,25,15,.93)", "#ff6a4d"], blue: ["rgba(30,60,140,.93)", "#6fb1ff"], rainbow: ["rgba(110,28,90,.93)", "#ff9ae0"] };
+const wait = ms => SIM ? Promise.resolve() : new Promise(r => setTimeout(r, ms));
+function flash(col, o, ms) { if (SIM || (S.fx || 0) < 2) return; const f = $("flash"); f.style.setProperty("--fl", col || "#fff"); f.style.setProperty("--fo", Math.min(.55, o || .4)); f.style.setProperty("--fd", (ms || 450) + "ms"); f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); }
+function shake(ms) { if (SIM || !S.fx) return; const w = $("app"); w.style.setProperty("--sd", Math.round((ms || 350) * (S.fx === 1 ? .5 : 1)) + "ms"); w.classList.remove("shk"); void w.offsetWidth; w.classList.add("shk"); }
+// 全画面のカットイン。出したら表示時間（ミリ秒）を返す
+function bigCut(name, t, s, color, ms) {
+  if (SIM || (S.fx || 0) < 2) return 0; color = color || "gold"; ms = Math.round((ms || 1300) / Math.min(2, SPD));
+  const b = $("big"), [bc, g] = BC[color], im = b.querySelector("img"), tb = b.querySelector("b"), has = name && name in IMG;
+  b.className = color + (has ? "" : " noimg"); b.style.setProperty("--bc", bc); b.style.setProperty("--bg2", g); b.style.setProperty("--bt", ms + "ms");
+  if (has) { im.src = "img/" + String(IMG[name]).padStart(2, "0") + ".webp"; im.style.display = ""; } else im.style.display = "none";
+  tb.textContent = t; tb.style.fontSize = Math.round(Math.min(84, Math.max(30, Math.min(innerWidth, 480) * (has ? .6 : .86) / Math.max(2, [...t].length)))) + "px";
+  b.querySelector("small").textContent = s || ""; void b.offsetWidth; b.classList.add("on");
+  flash(g, .4, ms * .45); shake(380);
+  clearTimeout(bigCut.t); bigCut.t = setTimeout(() => b.className = "", ms); return ms;
+}
+// 上から降る紙吹雪
+function rain(colors, n) { if (SIM || !S.fx) return; for (let i = 0; i < (S.fx === 3 ? 7 : 3); i++) setTimeout(() => burst(Math.random() * innerWidth, innerHeight * (.05 + Math.random() * .2), n || 40, colors, 1.5), i * 110); }
+const posOf = id => { const el = $(id); if (!el) return [innerWidth / 2, innerHeight / 2]; const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const GOLDS = ["#ffd56b", "#fff1b8", "#ffb340"];
 const thunder = () => tone(60, 0, .4, "sawtooth", .12, 30);
 const figOf = w => $(w === "me" ? "meAv" : "foeAv");
 function figFx(w, cls, ms = 170) { const el = figOf(w); if (SIM || !S.fx || !el) return; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), ms); }
@@ -792,7 +852,7 @@ function floatNum(where, txt, cls) {
 }
 function slash(n) {
   const sc = $("scene"); if (SIM || !sc || !S.fx) return;
-  for (let i = 0; i < (S.fx === 2 ? n : 1); i++) setTimeout(() => { const s = document.createElement("div"); s.className = "slash"; s.style.left = "72%"; s.style.top = (45 + i * 8) + "%"; s.style.setProperty("--r", (Math.random() * 60 - 30) + "deg"); sc.appendChild(s); setTimeout(() => s.remove(), 260); }, i * 70);
+  for (let i = 0; i < (S.fx >= 2 ? n : 1); i++) setTimeout(() => { const s = document.createElement("div"); s.className = "slash"; s.style.left = "72%"; s.style.top = (45 + i * 8) + "%"; s.style.setProperty("--r", (Math.random() * 60 - 30) + "deg"); sc.appendChild(s); setTimeout(() => s.remove(), 260); }, i * 70);
 }
 function countUp(el, to, pre) { if (!el) return; const t0 = performance.now(), d = 1100 / SPD; (function f(n) { const p = Math.min(1, (n - t0) / d); el.textContent = (pre || "") + fmt(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0); }
 function toast(t) { const el = $("toast"); el.textContent = t; el.className = "toast on"; clearTimeout(toast.t); toast.t = setTimeout(() => el.className = "toast", 2000); }
@@ -876,7 +936,7 @@ function home() {
   <h1>三国ドパ伝<small>何度倒れても、天下は引き直せる</small></h1>
   <div class="wal"><div>天命ポイント<b>${fmt(S.pts || 0)}</b></div><div>鉄<b>${fmt(S.iron || 0)}</b></div><div>英傑の魂<b>${S.anima || 0}</b></div></div>
   ${tm ? `<div class="panel" style="padding:8px 10px"><div style="font-size:12px;color:var(--sub);text-align:center">${t ? `敵の強さ×${trialMul(t).toFixed(1)}・ポイント×${(1 + .25 * t).toFixed(2)}` : "天命の試練：敵が強くなり、報酬が増える"}（最高 試練${tm}）</div><div class="step"><button data-a="trial" data-t="${Math.max(0, t - 10)}" aria-label="試練を10下げる">−10</button><button data-a="trial" data-t="${Math.max(0, t - 1)}" aria-label="試練を1下げる">−1</button><b>${t ? "試練" + t : "通常"}</b><button data-a="trial" data-t="${Math.min(tm, t + 1)}" aria-label="試練を1上げる">＋1</button><button data-a="trial" data-t="${tm}">最高</button></div></div>` : ""}
-  <button class="btn red" data-a="go">出陣する<small>${candCount()}人の候補から主将を選ぶ${S.noSSR >= 7 ? "・あと" + (10 - S.noSSR) + "回でSSR以上が確定" : ""}</small></button>
+  ${q ? `<button class="btn claim" data-a="qAll" data-from="home">報酬をまとめて受け取る（${q}件）</button>` : ""}<button class="btn red" data-a="go">出陣する<small>${candCount()}人の候補から主将を選ぶ${S.noSSR >= 7 ? "・あと" + (10 - S.noSSR) + "回でSSR以上が確定" : ""}</small></button>
   <div class="menu"><button data-a="equip">装備<small>${bag().length}個</small></button><button data-a="stars">将星<small>武将を育てる</small>${ns ? `<span class="bdg">${ns}</span>` : ""}</button><button data-a="shop">軍議所<small>合計Lv${sumUp()}</small></button>
   <button data-a="quest">任務<small>功績と報酬</small>${q ? `<span class="bdg">${q}</span>` : ""}</button><button data-a="daily">今日の天命<small>${(S.daily || {})[today()] ? "挑戦済み" : "初回2倍"}</small></button><button data-a="zukan">図鑑<small>称号${Object.keys(S.ttl).length}/${TITLES.length}</small></button></div>
   <p class="note">最高到達 ${S.best >= 5 ? "天下統一" : STAGES[S.best].n}${S.towerBest ? "・無限の戦 第" + S.towerBest + "陣" : ""}${S.fate ? "・天運" + S.fate : ""}　<button class="help" data-a="help" style="min-height:32px">遊び方</button></p>`);
@@ -888,13 +948,42 @@ ACT.daily = () => { SFX.tap(); DAILY = 1; REROLL = 0; title("今日の天命"); 
 ACT.trial = b => { S.trial = +b.dataset.t; save(); home(); };
 ACT.reroll = () => { if (REROLL <= 0) return; REROLL--; SFX.drum(); gacha(true); };
 /* ---- 軍議所 ---- */
-ACT.shop = () => shop();
+ACT.shop = () => { LREEL = []; shop(); };
+let LREEL = [], LBUSY = 0;
+const LUCK = [[.005, 5, "天命"], [.02, 3, "超大当たり"], [.10, 2, "大当たり"]];
+const canLucky = () => UPG.some(u => ulv(u[0]) < u[3] && (S.pts || 0) >= ucost(u));
+function luckyOne() {
+  const l = UPG.filter(u => ulv(u[0]) < u[3] && (S.pts || 0) >= ucost(u)); if (!l.length) return null;
+  const u = l[Math.floor(Math.random() * l.length)]; S.pts -= ucost(u);
+  let k = 1, tag = "", r = Math.random(); for (const [p, m, t] of LUCK) { if (r < p) { k = m; tag = t; break; } r -= p; }
+  const b0 = ulv(u[0]); S.up = S.up || {}; S.up[u[0]] = Math.min(u[3], b0 + k); S.buys = (S.buys || 0) + 1;
+  return { u, k: S.up[u[0]] - b0, tag };
+}
+ACT.lucky = async b => {
+  if (LBUSY) return; const n = +b.dataset.n;
+  if (!canLucky()) { toast("天命ポイントが足りない"); return; }
+  LBUSY = 1; const p0 = S.pts, res = [];
+  for (let i = 0; i < n; i++) { const r = luckyOne(); if (!r) break; res.push(r); }
+  if (S.buys >= 10) title("軍議所の常連"); if (res.some(r => r.tag === "天命")) title("天命の寵児"); save();
+  const el = $("reel"), names = UPG.map(u => u[1]), t0 = Date.now(), dur = (res.length > 1 ? 1500 : 1000) / Math.min(2, SPD);
+  el.className = "reel spin";
+  await new Promise(ok => { const iv = setInterval(() => { el.textContent = names[Math.floor(Math.random() * names.length)]; tone(700 + Math.random() * 500, 0, .03, "square", .04); if (Date.now() - t0 > dur) { clearInterval(iv); ok(); } }, 65); });
+  const rank = t => ["天命", "超大当たり", "大当たり"].indexOf(t), jack = res.filter(r => r.tag).sort((a, c) => rank(a.tag) - rank(c.tag)), top = jack[0];
+  const sum = {}; res.forEach(r => sum[r.u[1]] = (sum[r.u[1]] || 0) + r.k); const tot = res.reduce((a, r) => a + r.k, 0);
+  LREEL = res.length === 1 ? [`${res[0].u[1]} +${res[0].k}段${res[0].tag ? `<small>${res[0].tag}！</small>` : ""}`, top ? "jack" : "hit"]
+    : [`${res.length}回で 合計+${tot}段${jack.length ? `<small>当たり${jack.length}回（${[...new Set(jack.map(r => r.tag))].join("・")}）</small>` : ""}`, top ? "jack" : "hit"];
+  const y = scrollY; shop(`${fmt(p0 - S.pts)}pt 使った：${Object.entries(sum).map(([k, v]) => k + "+" + v).join("・")}`); scrollTo(0, y);
+  if (top) { SFX.awake(); const c = top.tag === "天命" ? "rainbow" : top.tag === "超大当たり" ? "red" : "gold"; bigCut(null, top.tag + "！", top.u[1] + " +" + top.k + "段", c, top.tag === "大当たり" ? 1000 : 1500); rain(top.tag === "天命" ? RAINBOW : GOLDS, top.tag === "大当たり" ? 30 : 50); buzz([40, 30, 80]); }
+  else { SFX.rar(res.length > 1 ? "SSR" : "SR"); const [px, py] = posOf("reel"); burst(px, py, 45, GOLDS, 1.1); flash("#ffd56b", .18, 250); }
+  LBUSY = 0;
+};
 let BUYN = 1;
 ACT.bn = b => { BUYN = +b.dataset.n; shop(); };
 function buyN(u, n) { let k = 0; while (k < n && ulv(u[0]) < u[3] && (S.pts || 0) >= ucost(u)) { S.pts -= ucost(u); S.up = S.up || {}; S.up[u[0]] = ulv(u[0]) + 1; S.buys = (S.buys || 0) + 1; k++; } return k; }
 function shop(msg) {
   render(topbar("軍議所") + `<div class="h2">軍議所</div><p class="note">${esc(msg || "天命ポイントで、ずっと残る強化を買う")}</p>
   <div class="wal" style="grid-template-columns:1fr 1fr 1fr"><div>天命ポイント<b>${fmt(S.pts || 0)}</b></div><div>合計Lv<b>${sumUp()}</b></div><div>天運<b>${S.fate || 0}</b></div></div>
+  <div class="panel"><div class="mh" style="margin-top:0">天命くじ</div><p class="note" style="text-align:left">買える強化からランダムに1つ上げる。払うのは1段分で、<b style="color:var(--gold)">10%で2段・2%で3段・0.5%で5段</b>上がる</p><div class="reel ${LREEL[1] || ""}" id="reel">${LREEL[0] || "？？？"}</div><div class="row"><button class="btn" data-a="lucky" data-n="1">1回引く</button><button class="btn" data-a="lucky" data-n="10">10回引く</button><button class="btn red" data-a="lucky" data-n="9999">使い切る</button></div></div>
   <div class="tabs">${[[1, "1段ずつ"], [10, "10段ずつ"], [999, "買えるだけ"]].map(([n, t]) => `<button class="${BUYN === n ? "on" : ""}" data-a="bn" data-n="${n}">${t}</button>`).join("")}</div>
   <div class="opts">${UPG.map(u => { const lv = ulv(u[0]), max = lv >= u[3], c = ucost(u), ok = (S.pts || 0) >= c; return `<button class="opt ${max ? "t3" : ok ? "t2" : "t1"}" data-a="buy" data-k="${u[0]}" ${max ? "disabled" : ""}><span style="flex:1"><b>${esc(u[1])}　Lv${lv}<small style="display:inline">/${u[3]}</small></b><small>1段ごとに ${esc(u[2])}</small></span><span style="font-weight:900;white-space:nowrap;color:${ok ? "var(--gold)" : "var(--sub)"}">${max ? "最大" : fmt(c) + "pt"}</span></button>`; }).join("")}</div>
   <button class="btn" data-a="rebirth">転生<small>${fateGain() ? "いま転生すると天運+" + fateGain() : "合計Lv" + (60 + fateStep()) + "から"}</small></button><button class="btn dark" data-a="home">もどる</button>`);
@@ -956,9 +1045,22 @@ ACT.eqClean = b => { const l = bag().filter(i => !i.lock && S.eq.on[i.s] !== i.i
 ACT.quest = () => quest();
 function quest(msg) {
   const d = day(), row = (t, sub, v, n, a, k, done) => `<div class="rec"><span style="flex:1">${t}<small>${sub}　${fmt(Math.min(v, n))}/${fmt(n)}</small><span class="bar g" style="display:block"><i style="width:${Math.min(100, v / n * 100)}%"></i></span></span><button data-a="${a}" data-k="${k}" ${v >= n && !done ? "" : "disabled"}>${done ? "受取済" : "受け取る"}</button></div>`;
-  render(topbar("任務") + `<div class="h2">任務と功績</div><p class="note">${esc(msg || "達成したら受け取ろう")}</p><div class="panel"><div class="mh" style="margin-top:0">今日の任務</div><p class="note" style="text-align:left">1つにつき ${fmt(dayPt())}pt と英傑の魂1</p>${DAILYQ.map(q => row(q[1], "", d[q[0]] || 0, q[2], "qd", q[0], d.done[q[0]])).join("")}</div>
+  render(topbar("任務") + `<div class="h2">任務と功績</div><p class="note">${esc(msg || "達成したら受け取ろう")}</p>${claimable() ? `<button class="btn claim" data-a="qAll">まとめて受け取る（${claimable()}件）</button>` : ""}<div class="panel"><div class="mh" style="margin-top:0">今日の任務</div><p class="note" style="text-align:left">1つにつき ${fmt(dayPt())}pt と英傑の魂1</p>${DAILYQ.map(q => row(q[1], "", d[q[0]] || 0, q[2], "qd", q[0], d.done[q[0]])).join("")}</div>
   <div class="panel"><div class="mh" style="margin-top:0">功績</div><p class="note" style="text-align:left">達成すると次の段へ。段が上がるほど報酬も増える</p>${MERIT.map(m => { const l = mlv(m[0]); return meritEnd(m) ? row(m[1] + " 達成", m[2], 1, 1, "qm", m[0], 1) : row(`${m[1]} ${l + 1}段`, m[2], m[4](), m[3](l), "qm", m[0], 0); }).join("")}</div><button class="btn dark" data-a="home">もどる</button>`);
 }
+// まとめて受け取る（功績は届いている段まで一気に）
+function claimAll() {
+  const d = day(), o = { pt: 0, an: 0, iron: 0, n: 0 };
+  for (const q of DAILYQ) if (!d.done[q[0]] && (d[q[0]] || 0) >= q[2]) { d.done[q[0]] = 1; o.pt += dayPt(); o.an += 1; o.n++; }
+  for (const m of MERIT) for (let g = 0; g < 60 && !meritEnd(m) && m[4]() >= m[3](mlv(m[0])); g++) { const l = mlv(m[0]); S.merit = S.merit || {}; S.merit[m[0]] = l + 1; if (l + 1 >= 10) title("功績十段"); o.pt += 80 * (l + 1); o.an += 1 + Math.floor(l / 2); o.iron += 20 * (l + 1); o.n++; }
+  S.pts = (S.pts || 0) + o.pt; S.ptsAll = (S.ptsAll || 0) + o.pt; S.anima = (S.anima || 0) + o.an; S.iron = (S.iron || 0) + o.iron; save(); return o;
+}
+ACT.qAll = b => {
+  const o = claimAll(); if (!o.n) { toast("受け取れる報酬はない"); return; }
+  const m = `${o.n}件まとめて ${fmt(o.pt)}pt・英傑の魂${o.an}${o.iron ? "・鉄" + fmt(o.iron) : ""}を受け取った`;
+  if (b && b.dataset.from === "home") home(); else quest(m);
+  SFX.win(); setTimeout(() => SFX.rar("UR"), 250); bigCut(null, "一括受取", `${o.n}件　+${fmt(o.pt)}pt`, o.n >= 5 ? "rainbow" : "gold", 1200); rain(GOLDS, 45); buzz([30, 30, 60]); if (b && b.dataset.from === "home") toast(m);
+};
 const give = (pt, an, iron) => { S.pts = (S.pts || 0) + pt; S.ptsAll = (S.ptsAll || 0) + pt; S.anima = (S.anima || 0) + an; S.iron = (S.iron || 0) + iron; save(); SFX.rar("SR"); const y = scrollY; quest(`${fmt(pt)}pt・英傑の魂${an}${iron ? "・鉄" + iron : ""}を受け取った`); scrollTo(0, y); };
 ACT.qd = b => { const k = b.dataset.k, d = day(), q = DAILYQ.find(x => x[0] === k); if (d.done[k] || (d[k] || 0) < q[2]) return; d.done[k] = 1; give(dayPt(), 1, 0); };
 ACT.qm = b => { const m = MERIT.find(x => x[0] === b.dataset.k), l = mlv(m[0]); if (m[4]() < m[3](l)) return; S.merit = S.merit || {}; S.merit[m[0]] = l + 1; if (l + 1 >= 10) title("功績十段"); give(80 * (l + 1), 1 + Math.floor(l / 2), 20 * (l + 1)); };
@@ -1015,9 +1117,11 @@ function gacha(reroll) {
   const cards = [...app.querySelectorAll(".card")];
   let opened = 0;
   const open = (el) => {
-    if (el.classList.contains("open")) return; el.classList.add("open"); opened++; SFX.flip();
+    if (el.classList.contains("open") || el.dataset.t === "1") return;
     const g = gById(CAND[+el.dataset.i]);
-    setTimeout(() => { SFX.rar(g[2]); const r = el.getBoundingClientRect(); if (g[2] === "UR") { burst(r.left + r.width / 2, r.top + r.height / 2, 60, RAINBOW, 1.3); cutin(g[0], "UR 天下無双", g[0] + "　「" + g[14] + "」", "rainbow"); buzz([60, 40, 120]); } else if (g[2] === "SSR") { burst(r.left + r.width / 2, r.top + r.height / 2, 60, ["#ffd24d", "#fff1b8", "#b8231e"], 1); buzz(40); } }, 300 / SPD);
+    if ((g[2] === "UR" || g[2] === "SSR") && !el.dataset.t && S.fx) { el.dataset.t = "1"; el.classList.add("tease"); SFX.drum(); setTimeout(SFX.drum, 200); setTimeout(SFX.drum, 400); buzz([20, 40, 20, 40, 20]); setTimeout(() => { el.dataset.t = "2"; el.classList.remove("tease"); open(el); }, 620 / SPD); return; }
+    el.classList.add("open"); opened++; SFX.flip();
+    setTimeout(() => { SFX.rar(g[2]); const r = el.getBoundingClientRect(); if (g[2] === "UR") { burst(r.left + r.width / 2, r.top + r.height / 2, 80, RAINBOW, 1.6); if (!bigCut(g[0], "UR " + g[0], "「" + g[14] + "」", "rainbow", 1600)) cutin(g[0], "UR 天下無双", g[0] + "　「" + g[14] + "」", "rainbow"); rain(RAINBOW, 45); buzz([60, 40, 120]); } else if (g[2] === "SSR") { burst(r.left + r.width / 2, r.top + r.height / 2, 70, ["#ffd24d", "#fff1b8", "#b8231e"], 1.3); bigCut(g[0], "SSR " + g[0], "「" + g[14] + "」", "gold", 1100); buzz(40); } else if (g[2] === "SR") { burst(r.left + r.width / 2, r.top + r.height / 2, 30, ["#c08bff", "#fff"], 1); flash("#c08bff", .15, 200); } }, 300 / SPD);
     if (opened === cards.length) setTimeout(showChoose, 700 / SPD);
   };
   cards.forEach(c => c.onclick = () => open(c));
@@ -1065,8 +1169,8 @@ function autoTrain(o) { // いちばん良さそうなもの
 ACT.tr = async b => {
   const o = TOPTS[+b.dataset.i], res = applyTrain(o); TRAIN_LEFT--;
   SFX.tap();
-  if (res.big === 2) { SFX.awake(); thunder(); cutin(R.h.name, "覚醒", R.h.name + "　覚醒" + R.h.awake + "回目", "gold"); buzz([40, 30, 80]); }
-  else if (res.big) { SFX.rar("SR"); burst(innerWidth / 2, innerHeight / 2, 40, ["#ffd24d", "#fff"], .8); }
+  if (res.big === 2) { SFX.awake(); thunder(); if (!bigCut(R.h.name, "覚醒", R.h.name + "　覚醒" + R.h.awake + "回目", "gold", 1100)) cutin(R.h.name, "覚醒", R.h.name + "　覚醒" + R.h.awake + "回目", "gold"); rain(GOLDS, 30); buzz([40, 30, 80]); }
+  else if (res.big) { SFX.rar("SR"); const [px, py] = b.getBoundingClientRect ? [b.getBoundingClientRect().left + b.getBoundingClientRect().width / 2, b.getBoundingClientRect().top + 20] : [innerWidth / 2, innerHeight / 2]; burst(px, py, 45, ["#ffd24d", "#fff"], 1); flash("#ffd56b", .2, 250); shake(200); }
   else if (res.bad) SFX.hurt();
   if (res.evolve) { await sleep(900); await evolveShow(); }
   train(res.msg);
@@ -1075,7 +1179,7 @@ ACT.trSkip = async () => { while (TRAIN_LEFT > 0) { const r = applyTrain(autoTra
 async function evolveShow() {
   const from = R.h.name; evolve();
   SFX.awake(); burst(innerWidth / 2, innerHeight / 2, 60, RAINBOW, 1.4); buzz([80, 40, 80, 40, 160]);
-  thunder(); cutin(R.h.name, "進化", from + " → " + R.h.name, "rainbow");
+  thunder(); if (!bigCut(R.h.name, "進化", from + " → " + R.h.name, "rainbow", 1700)) cutin(R.h.name, "進化", from + " → " + R.h.name, "rainbow"); rain(RAINBOW, 45);
   render(topbar("進化") + `<div class="h2">${esc(from)} が進化した</div><div class="bigp">${portrait(R.h.name)}</div>` + heroBox()); await sleep(1800);
   toast(R.h.name + "「" + R.h.line + "」");
 }
@@ -1194,19 +1298,19 @@ async function doTurn(cmd) {
   const L = turn(cmd);
   if (!SIM) {
     const h = R.h; figFx("me", "act", 260);
-    if (cmd === "ult") { SFX.ult(); cutin(h.name, h.ult, "必殺", "gold"); buzz([30, 30, 60]); await sleep(420); slash(3); }
+    if (cmd === "ult") { SFX.ult(); const w = bigCut(h.name, h.ult, "必殺", "gold", 1200); if (!w) cutin(h.name, h.ult, "必殺", "gold"); buzz([30, 30, 60]); if (w) await wait(w * .72); else await sleep(420); slash(3); flash("#fff3c0", .5, 300); }
     else if (cmd === "plan") { cutin("策", "計略", h.name + "の策が決まる", "blue"); await sleep(160); }
-    else if (cmd === "duel") { cutin(h.name, "一騎打ち", L.some(x => /勝った/.test(x[1])) ? "勝負あり" : "押し負けた", "red"); await sleep(260); }
+    else if (cmd === "duel") { if ((S.fx || 0) >= 3) { await wait(bigCut(h.name, "一騎打ち", L.some(x => /勝った/.test(x[1])) ? "勝負あり！" : "押し負けた", "red", 900) * .6); } cutin(h.name, "一騎打ち", L.some(x => /勝った/.test(x[1])) ? "勝負あり" : "押し負けた", "red"); await sleep(260); }
     const fx = B.fxs || [];
-    for (const [who, v, cls, tag] of fx.filter(x => x[0] === "foe")) { floatNum("foe", (tag ? tag + " " : "") + fmt(v), cls); figFx("foe", "hit"); if (cls === "c" || cls === "u") { if (cls === "c") slash(2); SFX.crit(); } else SFX.hit(); await sleep(140); }
+    for (const [who, v, cls, tag] of fx.filter(x => x[0] === "foe")) { floatNum("foe", (tag ? tag + " " : "") + fmt(v), cls); figFx("foe", "hit"); if (cls === "c" || cls === "u") { if (cls === "c") slash(2); SFX.crit(); const [px, py] = posOf("foeAv"); burst(px, py, cls === "u" ? 70 : 30, cls === "u" ? RAINBOW : GOLDS, cls === "u" ? 1.6 : 1); shake(cls === "u" ? 520 : 260); flash(cls === "u" ? "#ffe9ad" : "#ffd56b", cls === "u" ? .45 : .22, cls === "u" ? 420 : 220); buzz(cls === "u" ? [50, 30, 90] : 25); } else SFX.hit(); await sleep(140); }
     // 記録：最大ダメージ
     const best = Math.max(0, ...fx.filter(x => x[0] === "foe").map(x => x[1]));
     if (best > (R.maxDmg || 0)) R.maxDmg = best;
     S.rec = S.rec || {};
-    if (best > ((S.rec.maxDmg || {}).v || 0)) { const how = cmd === "ult" ? "必殺「" + R.h.ult + "」" : { atk: "攻撃", plan: "計略", duel: "一騎打ち", guard: "防御" }[cmd] || ""; const first = !S.rec.maxDmg; S.rec.maxDmg = { v: best, who: R.h.name, how, att: S.att }; save(); if (!first && best >= 300) R.newMax = 1; }
+    if (best > ((S.rec.maxDmg || {}).v || 0)) { const how = cmd === "ult" ? "必殺「" + R.h.ult + "」" : { atk: "攻撃", plan: "計略", duel: "一騎打ち", guard: "防御" }[cmd] || ""; const first = !S.rec.maxDmg; S.rec.maxDmg = { v: best, who: R.h.name, how, att: S.att }; save(); if (!first && best >= 300) { if (!R.newMax) cutin(null, "最大ダメージ更新！", fmt(best), "rainbow"); R.newMax = 1; } }
     if (cmd === "ult") { S.rec.ult = (S.rec.ult || 0) + 1; cnt("ult"); }
     drawBattle(L);
-    for (const [who, v] of fx.filter(x => x[0] === "me")) { await sleep(160); figFx("foe", "act", 200); floatNum("me", "-" + fmt(v), "me"); figFx("me", "hit"); SFX.hurt(); }
+    for (const [who, v] of fx.filter(x => x[0] === "me")) { await sleep(160); figFx("foe", "act", 200); floatNum("me", "-" + fmt(v), "me"); figFx("me", "hit"); SFX.hurt(); if (v > eff().hpm * .2) { shake(300); flash("#ff3b2a", .25, 260); } }
   }
   if (SIM) drawBattle(L);
   BUSY = 0;
@@ -1216,8 +1320,9 @@ async function endBattle() {
   const out = B.out, f = B.f;
   if (out === "win") {
     winBattle(); SFX.win();
-    if (!SIM) { $("foeAv").classList.add("down"); cutin(f.name, "討ち取った", f.name, "red"); buzz(f.boss ? 80 : 30); }
-    await sleep(f.boss ? 1000 : 600);
+    if (!SIM) { const [px, py] = posOf("foeAv"); $("foeAv").classList.add("down"); burst(px, py, f.boss || f.big ? 80 : 35, f.boss || f.big ? ["#ff6a4d", "#ffd56b", "#fff"] : ["#ff6a4d", "#ffd56b"], f.boss ? 1.6 : 1.1); shake(f.boss ? 600 : 300); buzz(f.boss ? [80, 40, 120] : 30);
+      if ((f.boss || f.big || f.kind === "ura") && bigCut(f.name, "討ち取った！", f.name + "を討ち取った", "red", 1300)) { await wait(1300 / Math.min(2, SPD)); } else { cutin(f.name, "討ち取った", f.name, "red"); flash("#ff6a4d", .2, 250); } }
+    await sleep(f.boss ? 500 : 600);
     if (f.kind === "ura") { uraWin(); return; }
     if (f.boss) { stageClear(); return; }
     if (f.kind === "tower") towerWin();
@@ -1257,6 +1362,7 @@ function stageClear() {
   if (SIM) return;
   TRAIN_LEFT = 2;
   const sl = pick(GEN.filter(g => g[2] !== "EX"))[0]; addSoul(sl, 1);
+  setTimeout(() => { bigCut(R.h.name, STAGES[s].n.replace("の戦い", "") + " 突破", "体力30%回復・修行2回", "gold", 1200); rain(GOLDS, 30); SFX.win(); }, 60);
   render(topbar() + stageBar() + `<div class="res"><div class="big">${STAGES[s].n}<br>突破！</div><p class="note">体力が30%回復。次の戦に向けて、修行を2回できる<br>${sl}の将魂を1つ手に入れた</p></div>` + lootBox(B && B.loot) + heroBox() + `<button class="btn red" data-a="next">次の戦へ（${STAGES[R.stage].n}）</button>`);
 }
 ACT.next = () => train();
@@ -1264,7 +1370,7 @@ function clearAll() {
   S.clears++; if (R.h.rar === "N" || R.h.name === "黄天の使徒") title("名もなき英雄"); if (R.h.name === "鬼神呂布") title("鬼神"); save();
   R.cleared = 1; R.clearHp = R.hp / eff().hpm;
   if (SIM) return;
-  SFX.win(); cutin(R.h.name, "天下統一", R.h.name + "の名は千年の後まで", "rainbow"); burst(innerWidth / 2, innerHeight / 3, 60, ["#ffd98a", "#ff9a5a"], 1.3);
+  SFX.win(); setTimeout(SFX.awake, 400); if (!bigCut(R.h.name, "天下統一", R.h.name + "の名は千年の後まで", "rainbow", 1800)) cutin(R.h.name, "天下統一", R.h.name + "の名は千年の後まで", "rainbow"); rain(RAINBOW, 50); setTimeout(() => rain(GOLDS, 50), 900); buzz([80, 40, 80, 40, 200]);
   render(topbar() + `<div class="res"><div class="big" style="font-size:52px">天下統一</div><p class="lead">${esc(R.h.name)}の名は、千年の後まで語り継がれる。</p></div><div class="bigp">${portrait(R.h.name)}</div>` + lootBox(B && B.loot) + heroBox() + `
   <div class="h2">これからどうする？</div><div class="opts">
   <button class="opt t3" data-a="rule"><span class="ic">治</span><span><b>天下を治める</b><small>ここで遠征を終える（記録に残る）</small></span></button>
@@ -1327,8 +1433,9 @@ function result(kind) {
   <button class="btn red" data-a="go">もう一度出陣する</button>
   <div class="row"><button class="btn dark" data-a="shop">軍議所<small>${fmt(S.pts)}pt</small></button><button class="btn dark" data-a="equip">装備<small>戦利品${kept.length}個</small></button></div>
   <div class="row"><button class="btn dark" data-a="share">Xでシェア</button><button class="btn dark" data-a="home">ホームへ</button></div>`);
-  countUp($("gainNum"), gain, "+");
-  if (after > before) setTimeout(() => cutin(R.h.name, "熟練 Lv" + after, bn + "の全能力+" + masB(after) + "%", "gold"), 1600 / SPD);
+  countUp($("gainNum"), gain, "+"); if (gain > 0) { rain(GOLDS, gain > 300 ? 45 : 25); const ti = setInterval(() => tone(1400 + Math.random() * 400, 0, .04, "square", .03), 60); setTimeout(() => clearInterval(ti), 1100 / SPD); }
+  if (news.length) setTimeout(() => { bigCut(null, "自己ベスト更新", news.join("・"), "rainbow", 1300); rain(RAINBOW, 35); }, (after > before ? 3200 : 1400) / SPD);
+  if (after > before) setTimeout(() => { if (!bigCut(R.h.name, "熟練 Lv" + after, bn + "の全能力+" + masB(after) + "%", "gold", 1200)) cutin(R.h.name, "熟練 Lv" + after, bn + "の全能力+" + masB(after) + "%", "gold"); }, 1600 / SPD);
   ACT.share = () => { const t = `三国ドパ伝 ${S.att}回目の挑戦\n${R.h.name}で「${reached}」まで到達（戦力${fmt(pw)}）\n#三国ドパ伝`; open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(t) + "&url=" + encodeURIComponent(location.href.split("?")[0]), "_blank", "noopener"); };
 }
 
@@ -1455,6 +1562,9 @@ if (META) { // 長く遊んだときの伸び方を見る：?sim=1&meta=回数
       pd(); await W(1500); const t2 = B.turn; await W(1500); const t3 = B.turn;
       document.title = "AUTO on=" + on + " off=" + AUTO + " turnsWhileOn=" + t1 + " afterOff=" + (t3 - t2) + " btn=" + app.querySelector('[data-a="auto"]').textContent;
     })();
+  } else if (t === "lucky") { S.pts = 20000; S.up = {}; shop(); setTimeout(() => app.querySelector('[data-n="9999"]').click(), 300); setTimeout(() => { document.title = "LUCKY pts=" + S.pts + " lv=" + sumUp() + " reel=" + $("reel").textContent; }, 3500);
+  } else if (t === "qall") { S.day = { d: today(), done: {}, go: 5, kill: 40, boss: 9, ult: 20 }; S.rec = { kills: 500, ult: 100 }; S.cnt = { boss: 50, drop: 100 }; S.clears = 3; quest(); const n = claimable(); setTimeout(() => app.querySelector('[data-a="qAll"]').click(), 300); setTimeout(() => { document.title = "QALL before=" + n + " after=" + claimable() + " pts=" + S.pts + " msg=" + app.querySelector(".note").textContent; }, 1500);
+  } else if (t === "bigcut") { S.fx = 3; home(); S.spd = SPD = 1; const st = document.createElement("style"); st.textContent = "#big,#big *,#big *::before{animation-delay:-450ms!important;animation-play-state:paused!important}"; document.head.appendChild(st); bigCut("関羽", "青龍偃月", "必殺", "gold", 1300);
   } else if (t === "gacha") { S.best = 2; S.noSSR = 9; gacha(); document.querySelectorAll(".card").forEach(c => c.classList.add("open")); }
   else { newRun("関羽"); addSub("張飛"); addSub("劉備"); addItem("赤兎馬"); R.stage = 1; R.step = 1;
     if (t === "train") { TRAIN_LEFT = 3; train(); } else if (t === "shop") { S.pts = 480; S.up = { hp: 2, atk: 1, train: 1 }; R = null; shop(); } else if (t === "home2") { S.pts = 480; S.trialMax = 3; S.trial = 2; S.clears = 2; S.best = 5; S.att = 41; home(); } else if (t === "res2") { S.mas = { "関羽": 30 }; R.kills = 9; R.stage = 3; result("lose"); } else if (t === "party") { addSub("趙雲"); mapScreen(); ACT.party(); } else if (t === "recruit") { R.subs = []; R.h = mkHero("劉備"); recruit(); } else if (t === "map") mapScreen(); else if (t === "event") { eventScreen(); }
