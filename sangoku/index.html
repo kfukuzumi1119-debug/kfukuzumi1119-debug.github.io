@@ -58,6 +58,12 @@ h1 small{display:block;font-size:13px;color:var(--gold);letter-spacing:.06em;mar
 img.pt{display:block}
 .fc,.zp,.bigp,.card .f{position:relative}
 .fc img.pt,.zp img.pt,.bigp img.pt,.card .f img.pt{position:absolute;left:50%;top:var(--t,46%);width:calc(var(--z)*var(--k,112%));height:auto;max-width:none;transform:translate(var(--x),var(--y))}
+/* 武将の待機の動き（呼吸・わずかな揺れ）。transform と重ならないよう個別プロパティで */
+.fc img.pt,.zp img.pt,.bigp img.pt,.card .f img.pt{transform-origin:50% 62%;animation:ptIdle var(--au,4.6s) ease-in-out var(--ad,0s) infinite}
+@keyframes ptIdle{0%,100%{scale:1;rotate:0deg;translate:0 0}30%{scale:1.025;rotate:-.8deg;translate:0 -1.2%}65%{scale:1.012;rotate:.6deg;translate:0 -.4%}}
+.fc:active img.pt,.zp:active img.pt{animation:ptPop .35s ease-out}
+@keyframes ptPop{40%{scale:1.09;rotate:-2deg}}
+body.calm img.pt{animation:none!important}
 .fc{overflow:hidden;background:radial-gradient(circle at 40% 30%,var(--fc,#4a4440),#121015 85%)}
 .fc{--k:190%;--t:50%}
 .r-N{--rc:#8d867c}.r-R{--rc:#6fb1e8}.r-SR{--rc:#b184ea}.r-SSR{--rc:#e8bd55}.r-UR{--rc:#ff7a9c}.r-EX{--rc:#fff}
@@ -380,10 +386,12 @@ IMG["猛将 張郃"] = IMG["張郃"];
 const PT = IMG;
 function imgNo(name) { if (name in IMG) return IMG[name]; const i = STAGES.findIndex(s => s.foes.includes(name)); return IMG["敵" + Math.max(0, i)]; }
 // 顔の中心と大きさ（横/240, 縦/300, 眉からあごまで/300）。枠の中で顔の高さと大きさをそろえる
-const FACE = "120,165,75 120,165,75 125,172,65 120,181,62 120,199,58 120,182,60 135,153,62 135,153,62 127,128,65 127,128,65 160,182,65 117,148,65 117,148,65 120,188,55 138,175,60 145,180,85 135,167,60 135,192,85 118,181,60 112,189,58 122,160,65 145,198,60 150,192,65 120,195,60 158,181,62 132,175,60 150,185,85 150,177,78 145,207,75 115,200,60 145,175,78 130,168,80 125,172,80 130,193,80 160,193,57 158,189,58 150,150,85 160,199,58 145,180,85 130,182,82 145,145,92 145,145,92 155,158,78 145,165,78 135,182,85 138,143,80 115,192,55 150,150,85 155,180,88 160,165,88 150,165,88 145,160,88 145,168,85 150,183,83 155,160,82 140,172,82 150,143,85 115,200,80 155,168,90 140,138,82 140,145,92 150,168,80 135,188,75 120,195,75 135,168,80 135,182,80 140,165,80 120,165,105 140,172,88".split(" ").map(s => s.split(",").map(Number));
+const FACE = "120,165,75 120,165,75 125,152,79 120,161,76 120,179,71 120,162,73 135,153,62 135,153,62 127,128,65 127,128,65 160,162,79 117,148,65 117,148,65 120,168,67 138,155,73 145,180,85 135,167,60 135,192,85 118,161,73 112,169,71 122,160,65 145,178,73 150,172,79 120,175,73 158,161,76 132,155,73 150,185,85 150,177,78 145,207,75 115,180,73 145,175,78 130,168,80 125,172,80 130,193,80 160,173,70 158,169,71 150,150,85 160,179,71 145,180,85 130,182,82 145,145,92 145,145,92 155,158,78 145,165,78 135,182,85 138,143,80 115,172,67 150,150,85 155,180,88 160,165,88 150,165,88 145,160,88 145,168,85 150,183,83 155,160,82 140,172,82 150,143,85 115,200,80 155,168,90 140,138,82 140,145,92 150,168,80 135,188,75 120,195,75 135,168,80 135,182,80 140,165,80 120,165,105 140,172,88".split(" ").map(s => s.split(",").map(Number));
+const IV = "?v=20261214"; // 絵を差し替えたら変える（古い絵のキャッシュ対策）
 function portrait(name) {
   const n = imgNo(name), [x, y, h] = FACE[n], z = Math.max(.72, Math.min(1.2, 77 / h)), s = Math.max(1, Math.min(1.16, .5 / (1 - y / 300)));
-  return `<img class="pt" style="--x:${(-x / 2.4).toFixed(1)}%;--y:${(-y / 3).toFixed(1)}%;--z:${z.toFixed(3)};--s:${s.toFixed(3)}" src="img/${String(n).padStart(2, "0")}.webp" alt="" draggable="false" decoding="async">`;
+  let hs = 0; for (const c of String(name)) hs = (hs * 31 + c.charCodeAt(0)) % 997;
+  return `<img class="pt" style="--x:${(-x / 2.4).toFixed(1)}%;--y:${(-y / 3).toFixed(1)}%;--z:${z.toFixed(3)};--s:${s.toFixed(3)};--ad:${-(hs % 40) / 10}s;--au:${(4.2 + (hs % 13) / 10).toFixed(1)}s" src="img/${String(n).padStart(2, "0")}.webp${IV}" alt="" draggable="false" decoding="async">`;
 }
 
 /* ============ 敵と章 ============ */
@@ -893,7 +901,7 @@ async function ultFx(h) {
     await wait(blackout(1, 200, .96, c)); tone(60, 0, .6, "sawtooth", .12, 30);
     const u = $("ult"), ms = Math.round(1350 / sp), [ox, oy] = faceOff(h.name);
     u.style.setProperty("--uc", c); u.style.setProperty("--ut", ms + "ms"); const im = u.querySelector("img"); im.style.setProperty("--ox", ox + "%"); im.style.setProperty("--oy", oy + "%");
-    im.src = "img/" + String(imgNo(h.name)).padStart(2, "0") + ".webp"; u.querySelector("small").textContent = { slash: "必殺", plan: "必殺の計", bow: "必殺の一矢" }[k]; u.querySelector("b").textContent = h.ult;
+    im.src = "img/" + String(imgNo(h.name)).padStart(2, "0") + ".webp" + IV; u.querySelector("small").textContent = { slash: "必殺", plan: "必殺の計", bow: "必殺の一矢" }[k]; u.querySelector("b").textContent = h.ult;
     u.classList.remove("on"); void u.offsetWidth; u.classList.add("on"); shake(400);
     await wait(ms * .86); blackout(0, 140, .96, c); flash(c, .5, 380); await wait(ms * .14); u.classList.remove("on");
   } else cutin(h.name, h.ult, "必殺", "gold");
@@ -1713,7 +1721,7 @@ if (META) { // 長く遊んだときの伸び方を見る：?sim=1&meta=回数
   } else if (t === "bigcut") { S.fx = 3; home(); S.spd = SPD = 1; const st = document.createElement("style"); st.textContent = "#big,#big *,#big *::before{animation-delay:-450ms!important;animation-play-state:paused!important}"; document.head.appendChild(st); bigCut("関羽", "青龍偃月", "必殺", "gold", 1300);
   } else if (t === "gacha") { S.best = 2; S.noSSR = 9; gacha(); document.querySelectorAll(".card").forEach(c => c.classList.add("open")); }
   else { newRun("関羽"); addSub("張飛"); addSub("劉備"); addItem("赤兎馬"); R.stage = 1; R.step = 1;
-    if (t === "train") { TRAIN_LEFT = 3; train(); } else if (t === "shop") { S.pts = 480; S.up = { hp: 2, atk: 1, train: 1 }; R = null; shop(); } else if (t === "home2") { S.pts = 480; S.trialMax = 3; S.trial = 2; S.clears = 2; S.best = 5; S.att = 41; home(); } else if (t === "res2") { S.mas = { "関羽": 30 }; R.kills = 9; R.stage = 3; result("lose"); } else if (t === "party") { addSub("趙雲"); mapScreen(); ACT.party(); } else if (t === "recruit") { R.subs = []; R.h = mkHero("劉備"); recruit(); } else if (t === "map") mapScreen(); else if (t === "event") { eventScreen(); }
+    if (t === "train") { TRAIN_LEFT = 3; train(); } else if (t === "stars") { R = null; ST = "all"; for (const g of GEN) { S.soul[g[0]] = 1; S.seen[g[0]] = 1; } S.anima = 0; stars(); } else if (t === "shop") { S.pts = 480; S.up = { hp: 2, atk: 1, train: 1 }; R = null; shop(); } else if (t === "home2") { S.pts = 480; S.trialMax = 3; S.trial = 2; S.clears = 2; S.best = 5; S.att = 41; home(); } else if (t === "res2") { S.mas = { "関羽": 30 }; R.kills = 9; R.stage = 3; result("lose"); } else if (t === "party") { addSub("趙雲"); mapScreen(); ACT.party(); } else if (t === "recruit") { R.subs = []; R.h = mkHero("劉備"); recruit(); } else if (t === "map") mapScreen(); else if (t === "event") { eventScreen(); }
     else if (t === "battle") { battleScreen("battle"); B.g = 4; turn("atk"); turn("atk"); drawBattle([["c", "会心！ 関羽の攻撃！ 312のダメージ"], ["d", "強攻撃！ 敵の攻撃 88のダメージ"]]); }
     else if (t === "result") { R.kills = 7; result("lose"); } }
 } else home();
