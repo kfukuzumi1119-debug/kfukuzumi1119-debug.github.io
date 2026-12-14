@@ -60,7 +60,12 @@ img.pt{display:block}
 .fc img.pt,.zp img.pt,.bigp img.pt,.card .f img.pt{position:absolute;left:50%;top:var(--t,46%);width:calc(var(--z)*var(--k,112%));height:auto;max-width:none;transform:translate(var(--x),var(--y))}
 /* 武将の待機の動き（呼吸・わずかな揺れ）。transform と重ならないよう個別プロパティで */
 .fc img.pt,.zp img.pt,.bigp img.pt,.card .f img.pt{transform-origin:50% 62%;animation:ptIdle var(--au,4.6s) ease-in-out var(--ad,0s) infinite}
-@keyframes ptIdle{0%,100%{scale:1;rotate:0deg;translate:0 0}30%{scale:1.025;rotate:-.8deg;translate:0 -1.2%}65%{scale:1.012;rotate:.6deg;translate:0 -.4%}}
+@keyframes ptIdle{0%,100%{scale:1;rotate:0deg;translate:0 0}25%{scale:1.06;rotate:-2.2deg;translate:-1.5% -3%}50%{scale:1.03;rotate:.4deg;translate:0 -1%}75%{scale:1.07;rotate:2deg;translate:1.5% -3.5%}}
+.key img{animation:ptIdle var(--au,4.6s) ease-in-out var(--ad,0s) infinite;transform-origin:50% 90%}
+.key .k2{animation-name:ptHero}
+@keyframes ptHero{0%,100%{scale:1;rotate:0deg;translate:0 0;filter:brightness(1)}30%{scale:1.05;rotate:-1.4deg;translate:0 -2.5%;filter:brightness(1.12) drop-shadow(0 0 18px #ffd56b88)}65%{scale:1.025;rotate:1deg;translate:0 -1%;filter:brightness(1)}}
+.key .kn{position:absolute;bottom:22%;font-size:12px;font-weight:900;color:#fff;text-shadow:0 1px 4px #000,0 0 8px #000;letter-spacing:.1em;z-index:3}.key .kn1{left:6%}.key .kn3{right:6%}.key .kn2{left:50%;transform:translateX(-50%);bottom:auto;top:6%;font-size:13px;color:var(--gold)}
+body.calm .key img{animation:none!important}
 .fc:active img.pt,.zp:active img.pt{animation:ptPop .35s ease-out}
 @keyframes ptPop{40%{scale:1.09;rotate:-2deg}}
 body.calm img.pt{animation:none!important}
@@ -386,8 +391,8 @@ IMG["猛将 張郃"] = IMG["張郃"];
 const PT = IMG;
 function imgNo(name) { if (name in IMG) return IMG[name]; const i = STAGES.findIndex(s => s.foes.includes(name)); return IMG["敵" + Math.max(0, i)]; }
 // 顔の中心と大きさ（横/240, 縦/300, 眉からあごまで/300）。枠の中で顔の高さと大きさをそろえる
-const FACE = "120,165,75 120,165,75 125,152,79 120,161,76 120,179,71 120,162,73 135,153,62 135,153,62 127,128,65 127,128,65 160,162,79 117,148,65 117,148,65 120,168,67 138,155,73 145,180,85 135,167,60 135,192,85 118,161,73 112,169,71 122,160,65 145,178,73 150,172,79 120,175,73 158,161,76 132,155,73 150,185,85 150,177,78 145,207,75 115,180,73 145,175,78 130,168,80 125,172,80 130,193,80 160,173,70 158,169,71 150,150,85 160,179,71 145,180,85 130,182,82 145,145,92 145,145,92 155,158,78 145,165,78 135,182,85 138,143,80 115,172,67 150,150,85 155,180,88 160,165,88 150,165,88 145,160,88 145,168,85 150,183,83 155,160,82 140,172,82 150,143,85 115,200,80 155,168,90 140,138,82 140,145,92 150,168,80 135,188,75 120,195,75 135,168,80 135,182,80 140,165,80 120,165,105 140,172,88".split(" ").map(s => s.split(",").map(Number));
-const IV = "?v=20261214"; // 絵を差し替えたら変える（古い絵のキャッシュ対策）
+const FACE = "120,165,75 120,165,75 125,152,79 120,161,76 120,179,71 120,162,73 135,153,62 135,153,62 127,128,65 127,128,65 160,162,79 117,148,65 117,148,65 120,168,67 138,155,73 145,180,85 135,167,60 135,192,85 118,161,73 112,169,71 122,160,65 145,178,73 150,172,79 120,175,73 158,161,76 155,200,80 150,185,85 150,177,78 145,207,75 115,180,73 145,175,78 130,168,80 125,172,80 130,193,80 160,173,70 158,169,71 150,150,85 150,168,88 145,180,85 130,182,82 145,145,92 145,145,92 155,158,78 145,165,78 135,182,85 138,143,80 115,172,67 150,150,85 155,180,88 160,165,88 150,165,88 145,160,88 145,168,85 150,183,83 155,160,82 140,172,82 150,143,85 115,200,80 155,168,90 140,138,82 140,145,92 150,168,80 135,188,75 120,195,75 135,168,80 135,182,80 140,165,80 120,165,105 140,172,88".split(" ").map(s => s.split(",").map(Number));
+const IV = "?v=20261214b"; // 絵を差し替えたら変える（古い絵のキャッシュ対策）
 function portrait(name) {
   const n = imgNo(name), [x, y, h] = FACE[n], z = Math.max(.72, Math.min(1.2, 77 / h)), s = Math.max(1, Math.min(1.16, .5 / (1 - y / 300)));
   let hs = 0; for (const c of String(name)) hs = (hs * 31 + c.charCodeAt(0)) % 997;
@@ -1063,7 +1068,7 @@ function home() {
   const tm = S.trialMax || 0, t = S.trial || 0, q = claimable(), ns = GEN.filter(g => S.seen[g[0]] && canStar(g[0])).length;
   const fav = Object.entries(S.mas || {}).sort((a, b) => b[1] - a[1]).map(x => x[0]).find(n => n in IMG) || "呂布", side = ["関羽", "趙雲", "曹操"].filter(n => n !== fav);
   render(topbar(`挑戦${S.att}回・天下統一${S.clears}回`) + `
-  <div class="key"><span class="k1w">${portrait(side[0]).replace('"pt"', '"k1"')}${portrait(side[1]).replace('"pt"', '"k3"')}${portrait(fav).replace('"pt"', '"k2"')}</span></div>
+  <div class="key"><span class="k1w">${portrait(side[0]).replace('"pt"', '"k1"')}${portrait(side[1]).replace('"pt"', '"k3"')}${portrait(fav).replace('"pt"', '"k2"')}<b class="kn kn1">${esc(side[0])}</b><b class="kn kn3">${esc(side[1])}</b><b class="kn kn2">${esc(fav)}</b></span></div>
   <h1>三国ドパ伝<small>何度倒れても、天下は引き直せる</small></h1>
   <div class="wal"><div>天命ポイント<b>${fmt(S.pts || 0)}</b></div><div>鉄<b>${fmt(S.iron || 0)}</b></div><div>英傑の魂<b>${S.anima || 0}</b></div></div>
   ${tm ? `<div class="panel" style="padding:8px 10px"><div style="font-size:12px;color:var(--sub);text-align:center">${t ? `敵の強さ×${trialMul(t).toFixed(1)}・ポイント×${(1 + .25 * t).toFixed(2)}` : "天命の試練：敵が強くなり、報酬が増える"}（最高 試練${tm}）</div><div class="step"><button data-a="trial" data-t="${Math.max(0, t - 10)}" aria-label="試練を10下げる">−10</button><button data-a="trial" data-t="${Math.max(0, t - 1)}" aria-label="試練を1下げる">−1</button><b>${t ? "試練" + t : "通常"}</b><button data-a="trial" data-t="${Math.min(tm, t + 1)}" aria-label="試練を1上げる">＋1</button><button data-a="trial" data-t="${tm}">最高</button></div></div>` : ""}
