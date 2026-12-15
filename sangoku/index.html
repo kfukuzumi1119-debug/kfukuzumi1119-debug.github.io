@@ -287,6 +287,27 @@ body.calm .scene .fig img,body.calm .scene .emb{animation:none}
 .tauto{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--gold);margin-top:6px}
 #big .tx{top:auto;bottom:calc(50% - min(25vh,190px) + 8px);transform:none;text-align:center}
 #big img{top:46%}
+
+/* 陣形 */
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+.forms button{position:relative;min-height:58px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font-family:var(--min);font-size:17px;font-weight:900;padding:4px 2px;line-height:1.25;cursor:pointer}
+.forms button small{display:block;font-family:inherit;font-size:10px;font-weight:400;color:var(--sub);font-family:system-ui,sans-serif}
+.forms button.fbest{border-color:var(--gold);background:linear-gradient(180deg,rgba(181,42,32,.55),rgba(120,20,14,.55));box-shadow:0 0 12px rgba(220,181,101,.35)}
+.forms button.fbest small{color:#ffe2a8}.forms button.fbest::after{content:"進言";position:absolute;top:-7px;right:-3px;background:var(--gold);color:#5a0f0a;font-size:10px;font-weight:900;border-radius:6px;padding:1px 5px;font-family:system-ui,sans-serif}
+.fnote{font-size:11px;line-height:1.5;color:var(--sub);text-align:center;margin:2px 0 0}.fnote b{color:var(--gold)}
+/* 列伝・案内 */
+.tp{width:128px;height:140px;border-radius:12px;margin:8px auto;border:1.5px solid var(--rc,var(--gold))}
+.bio{font-size:14px;line-height:1.8;margin:8px 0}.bio q{display:block;font-family:var(--min);color:var(--gold);margin:6px 0;quotes:"「" "」"}
+.bio .sk{font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:6px;margin-top:6px}
+.tut{text-align:center}.tut .tk{font-family:var(--min);font-size:44px;color:var(--gold);line-height:1;margin-top:6px}.tut h3{font-family:var(--min);font-size:20px;margin:6px 0}.tut p{font-size:14px;line-height:1.8;text-align:left;margin:0 4px 8px}
+.dots{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
+/* 正月 */
+.ny{position:relative;border:1.5px solid var(--gold);border-radius:12px;padding:10px 12px 10px 54px;margin:8px 0;background:linear-gradient(135deg,rgba(181,42,32,.75),rgba(90,14,10,.8));overflow:hidden}
+.ny::before{content:"福";position:absolute;left:8px;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#7a120c;font-family:var(--min);font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.ny b{font-family:var(--min);font-size:17px;color:#ffe2a8}.ny small{display:block;font-size:12px;color:#ffd9c8}
+.ny .btn{margin:8px 0 0;min-height:40px}
+/* 攻撃の顔（差分の絵がないとき） */
+.scene .fig.atkx img.pt{filter:brightness(1.2) contrast(1.12) saturate(1.25) drop-shadow(0 0 10px rgba(255,190,80,.6))}
 </style>
 </head>
 <body>
@@ -380,6 +401,9 @@ const EVO = {
 };
 const RAR = { N: 1.0, R: 1.25, SR: 1.55, SSR: 1.95, UR: 2.45, EX: 2.7 };
 const RATE = [["UR", 1.4], ["SSR", 6], ["SR", 17], ["R", 34], ["N", 41.6]];
+// 正月（12/29〜1/7）は「新春 天命ガチャ」：UR2倍・SSR1.5倍。?ny=1 で試せる
+const NY = /[?&]ny=1/.test(location.search) || (() => { const d = new Date(), m = d.getMonth() + 1, dd = d.getDate(); return (m === 12 && dd >= 29) || (m === 1 && dd <= 7); })();
+const RATE_NY = [["UR", 2.8], ["SSR", 9], ["SR", 17], ["R", 34], ["N", 37.2]];
 const gById = n => GEN.find(g => g[0] === n) || EVO[n];
 
 /* ============ 武将の絵（オリジナルの立体レンダリング。img/番号.webp） ============ */
@@ -418,6 +442,7 @@ if (S.fxv !== 2) { S.fxv = 2; if (S.fx) S.fx = 3; }
 
 /* ============ 称号 ============ */
 const TITLES = [
+ ["新春の天命", "正月の天命ガチャで出陣する"], ["福武将", "正月の天命ガチャでURを主将にする"], ["お年玉", "正月のお年玉を受け取る"], ["軍師の進言", "進言どおりの陣形で戦う"],
  ["軍議所の常連", "軍議所で10回強化する"], ["熟練の将", "武将の熟練度を5にする"], ["極めし者", "武将の熟練度を10にする"], ["試練の五", "天命の試練5で天下統一"], ["試練の十", "天命の試練10で天下統一"],
  ["今日の天命", "今日の天命に挑む"], ["天命の蓄え", "天命ポイントを累計1000ためる"],
  ["熟練の極み", "武将の熟練度を50にする"], ["試練の五十", "天命の試練50で天下統一"], ["試練の百", "天命の試練100で天下統一"], ["五つ星", "将星を5にする"], ["極星", "将星を20にする"], ["神器", "「神」の装備を手に入れる"], ["天の器", "「天」の装備を手に入れる"], ["名工", "装備を+20にする"], ["四神の加護", "同じ四神の装備を4つそろえる"], ["千里行", "無限の戦で10陣を破る"], ["無窮", "無限の戦で50陣を破る"], ["転生", "はじめて転生する"], ["天運の主", "天運を30にする"], ["功績十段", "功績を1つ10段まで上げる"],
@@ -640,6 +665,7 @@ function eff() {
   for (const c of e.combos) c[4](e);
   // 軍議所・装備・将星・熟練度・天運
   const m = R.mt; e.atk *= m.atk; e.def *= m.def; e.int *= m.int; e.hpm *= m.hpm; e.crit += m.crit; e.cdm += m.cdm; e.ult *= m.ult; e.regen += m.regen; e.dr *= m.dr; e.guts += m.guts; if (m.burn) e.burn = 1; e.subMul *= (m.atk + m.int) / 2;
+  if (B && B.form && !B.out && FORMS[B.form]) { FORMS[B.form][2](e); if (B.form === bestForm(B.f)) { e.atk *= 1.05; e.def *= 1.05; e.int *= 1.05; } }
   if (e.crit > 95) { e.cdm += (e.crit - 95) / 50; e.crit = 95; } // あふれた会心率は会心ダメージに
   for (const k of ["atk", "def", "int", "hpm"]) e[k] = Math.round(e[k]);
   return e;
@@ -766,6 +792,19 @@ function mkFoe(kind) {
   return f;
 }
 let B = null; // 戦闘中
+// 陣形：大将戦・裏の戦の前に1つ選ぶ。敵に合う陣形（軍師の進言）は全能力+5%
+const FORMS = {
+  kaku: ["鶴翼", "攻撃+20%／受けるダメージ+10%", e => { e.atk *= 1.2; e.dr *= 1.1; }],
+  gyo: ["魚鱗", "受けるダメージ-20%／攻撃-5%", e => { e.dr *= .8; e.atk *= .95; }],
+  cho: ["長蛇", "知力+20%／必殺が1ターン早い", e => { e.int *= 1.2; e.gauge = Math.max(2, e.gauge - 1); }],
+};
+const FBEST = { youjutsu: "kaku", taigun: "kaku", mouka: "kaku", boukun: "cho", koumei: "cho", saji: "cho", haou: "gyo", rengou: "gyo", shiba: "gyo" };
+const FWHY = { kaku: "長引くほど厄介な相手。一気に攻め落とせ", gyo: "重い一撃が来る。守りを固めて耐えよ", cho: "硬く粘る相手。計略と必殺で崩せ" };
+const bestForm = f => (f && FBEST[f.key]) || "kaku";
+function formBtns(f, go) {
+  const b = bestForm(f);
+  return `<div class="forms">${Object.entries(FORMS).map(([k, v]) => `<button class="${k === b ? "fbest" : ""}" data-a="fight" data-f="${k}">${v[0]}<small>${v[1]}</small></button>`).join("")}</div><p class="fnote">陣形を選んで${esc(go)}　<b>進言：${FORMS[b][0]}</b>（${FWHY[b]}・全能力+5%）</p>`;
+}
 function startBattle(kind) {
   const e = eff();
   B = { f: mkFoe(kind), g: R.mt.g0, cd: 0, burn: 0, guts: e.guts, turn: 0, defend: 0, duelWin: 0, sleep: R.flags.kujo || 0, kuniku: R.flags.kuniku ? 2 : 1, phase2: 0, out: null };
@@ -885,6 +924,29 @@ const SFX = {
   win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .09, .5, "triangle", .1)), lose: () => { tone(330, 0, .5, "triangle", .1, 165); tone(220, .3, .7, "triangle", .1, 110); },
   drum: () => tone(70, 0, .25, "sine", .3, 45), awake: () => { [659, 880, 1175, 1568, 2093].forEach((f, i) => tone(f, i * .06, .5, "triangle", .1)); },
 };
+// ノイズ（打撃・風切り・銅鑼のざらつき）
+let NB = null;
+function noise(t0, dur, vol = .15, freq = 1200, q = .8, type = "bandpass") {
+  if (SIM || !S.snd) return; const a = ac(); if (!a) return;
+  if (!NB) { NB = a.createBuffer(1, Math.floor(a.sampleRate * .8), a.sampleRate); const d = NB.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime + t0;
+  s.buffer = NB; f.type = type; f.frequency.setValueAtTime(freq, t); f.Q.value = q; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(f); f.connect(g); g.connect(a.destination); s.start(t); s.stop(t + dur + .05);
+}
+const RAR0 = SFX.rar;
+Object.assign(SFX, {
+  tap: () => { tone(880, 0, .06, "triangle", .07); noise(0, .03, .05, 4000, 1); },
+  flip: () => { noise(0, .09, .14, 3200, 1); tone(520, 0, .12, "square", .03, 950); },
+  hit: () => { noise(0, .13, .24, 900, .9); tone(150, 0, .12, "sawtooth", .1, 55); },
+  crit: () => { noise(0, .2, .3, 2600, 1.3); tone(1250, 0, .09, "square", .06); tone(210, .02, .26, "sawtooth", .13, 45); },
+  hurt: () => { noise(0, .24, .26, 380, .7, "lowpass"); tone(95, 0, .24, "sawtooth", .12, 45); },
+  drum: () => { tone(72, 0, .32, "sine", .34, 40); noise(0, .14, .14, 170, .8, "lowpass"); },
+  gong: () => { [110, 166, 221, 298, 412].forEach((f, i) => tone(f, 0, 2.4 - i * .35, "sine", .13 / (i + 1))); noise(0, .5, .12, 650, .5); },
+  whoosh: () => { noise(0, .38, .2, 600, .5); noise(.08, .3, .12, 1800, .7); },
+  coin: () => { tone(1319, 0, .08, "square", .05); tone(1760, .07, .3, "square", .05); },
+  form: () => { tone(196, 0, .5, "sawtooth", .07); tone(294, .12, .5, "sawtooth", .07); tone(392, .24, .7, "sawtooth", .08); noise(0, .3, .1, 300, .6, "lowpass"); },
+  rar: r => { RAR0(r); if (r === "UR" || r === "EX") SFX.gong(); else if (r === "SSR") noise(0, .3, .1, 2400, .8); },
+});
 const buzz = p => { try { if (!SIM) navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 
 
@@ -950,7 +1012,7 @@ function flash(col, o, ms) { if (SIM || (S.fx || 0) < 2) return; const f = $("fl
 function shake(ms) { if (SIM || !S.fx) return; const w = $("app"); w.style.setProperty("--sd", Math.round((ms || 350) * (S.fx === 1 ? .5 : 1)) + "ms"); w.classList.remove("shk"); void w.offsetWidth; w.classList.add("shk"); }
 // 全画面のカットイン。出したら表示時間（ミリ秒）を返す
 function bigCut(name, t, s, color, ms) {
-  if (SIM || (S.fx || 0) < 2) return 0; color = color || "gold"; ms = Math.round((ms || 1300) / Math.min(2, SPD));
+  if (SIM || (S.fx || 0) < 2) return 0; color = color || "gold"; ms = Math.round((ms || 1300) / Math.min(2, SPD)); SFX.whoosh();
   const b = $("big"), [bc, g] = BC[color], im = b.querySelector("img"), tb = b.querySelector("b"), has = name && name in IMG;
   b.className = color + (has ? "" : " noimg"); b.style.setProperty("--bc", bc); b.style.setProperty("--bg2", g); b.style.setProperty("--bt", ms + "ms");
   if (has) { im.src = "img/" + String(IMG[name]).padStart(2, "0") + ".webp"; im.style.display = ""; im.style.setProperty("--ox", faceOff(name)[0] + "%"); } else im.style.display = "none";
@@ -972,8 +1034,8 @@ function preloadFaces() { if (!R || !B || !B.f) return; [imgNo(R.h.name), imgNo(
 function expr(w, v, ms) {
   const el = figOf(w); if (SIM || !el) return; const im = el.querySelector("img"), n = imgNo(w === "me" ? R.h.name : B.f.name); if (!im) return;
   const base = "img/" + String(n).padStart(2, "0"); clearTimeout(el._et);
-  if (hasVar(n, v)) im.src = base + v + ".webp" + IV; else if (v === "d") el.classList.add("hurt");
-  el._et = setTimeout(() => { im.src = base + ".webp" + IV; el.classList.remove("hurt"); }, ms || 700);
+  if (hasVar(n, v)) im.src = base + v + ".webp" + IV; else el.classList.add(v === "d" ? "hurt" : "atkx");
+  el._et = setTimeout(() => { if (hasVar(n, v)) im.src = base + ".webp" + IV; el.classList.remove("hurt", "atkx"); }, ms || 700);
 }
 let dmgN = 0;
 function floatNum(where, txt, cls) {
@@ -1078,11 +1140,14 @@ function home() {
   <h1>三国ドパ伝<small>何度倒れても、天下は引き直せる</small></h1>
   <div class="wal"><div>天命ポイント<b>${fmt(S.pts || 0)}</b></div><div>鉄<b>${fmt(S.iron || 0)}</b></div><div>英傑の魂<b>${S.anima || 0}</b></div></div>
   ${tm ? `<div class="panel" style="padding:8px 10px"><div style="font-size:12px;color:var(--sub);text-align:center">${t ? `敵の強さ×${trialMul(t).toFixed(1)}・ポイント×${(1 + .25 * t).toFixed(2)}` : "天命の試練：敵が強くなり、報酬が増える"}（最高 試練${tm}）</div><div class="step"><button data-a="trial" data-t="${Math.max(0, t - 10)}" aria-label="試練を10下げる">−10</button><button data-a="trial" data-t="${Math.max(0, t - 1)}" aria-label="試練を1下げる">−1</button><b>${t ? "試練" + t : "通常"}</b><button data-a="trial" data-t="${Math.min(tm, t + 1)}" aria-label="試練を1上げる">＋1</button><button data-a="trial" data-t="${tm}">最高</button></div></div>` : ""}
+  ${NY ? `<div class="ny"><b>新春 天命ガチャ 開催中</b><small>1月7日まで　UR 2倍・SSR 1.5倍・限定の称号あり</small>${S.otoshi !== today() ? `<button class="btn red" data-a="otoshi">お年玉を受け取る<small>天命ポイント${otoshiPt()}・鉄${otoshiPt() * 2}（1日1回）</small></button>` : `<small>今日のお年玉は受け取り済み。また明日</small>`}</div>` : ""}
   ${q ? `<button class="btn claim" data-a="qAll" data-from="home">報酬をまとめて受け取る（${q}件）</button>` : ""}<button class="btn red" data-a="go">出陣する<small>${candCount()}人の候補から主将を選ぶ${S.noSSR >= 7 ? "・あと" + (10 - S.noSSR) + "回でSSR以上が確定" : ""}</small></button>
   <div class="menu"><button data-a="equip">装備<small>${bag().length}個</small></button><button data-a="stars">将星<small>武将を育てる</small>${ns ? `<span class="bdg">${ns}</span>` : ""}</button><button data-a="shop">軍議所<small>合計Lv${sumUp()}</small></button>
   <button data-a="quest">任務<small>功績と報酬</small>${q ? `<span class="bdg">${q}</span>` : ""}</button><button data-a="daily">今日の天命<small>${(S.daily || {})[today()] ? "挑戦済み" : "初回2倍"}</small></button><button data-a="zukan">図鑑<small>称号${Object.keys(S.ttl).length}/${TITLES.length}</small></button></div>
   <p class="note">最高到達 ${S.best >= 5 ? "天下統一" : STAGES[S.best].n}${S.towerBest ? "・無限の戦 第" + S.towerBest + "陣" : ""}${S.fate ? "・天運" + S.fate : ""}　<button class="help" data-a="help" style="min-height:32px">遊び方</button></p>`);
 }
+const otoshiPt = () => 100 + 25 * Math.min(12, S.clears || 0);
+ACT.otoshi = () => { if (!NY || S.otoshi === today()) return; const p = otoshiPt(); S.otoshi = today(); S.pts = (S.pts || 0) + p; S.ptsAll = (S.ptsAll || 0) + p; S.iron = (S.iron || 0) + p * 2; title("お年玉"); save(); SFX.coin(); setTimeout(SFX.coin, 120); home(); rain(GOLDS, 40); toast("お年玉：天命ポイント" + p + "・鉄" + p * 2); };
 const candCount = () => 3 + (S.best >= 2 ? 1 : 0) + (S.clears >= 1 ? 1 : 0);
 let DAILY = 0, REROLL = 0;
 ACT.go = () => { SFX.tap(); DAILY = 0; REROLL = ulv("reroll"); gacha(); };
@@ -1234,11 +1299,11 @@ function towerWin() { S.towerBest = Math.max(S.towerBest || 0, R.tower); if (R.t
 /* ---- ガチャ ---- */
 function drawRar(force) {
   if (force) return rnd() < .2 ? "UR" : "SSR";
-  let r = rnd() * 100; for (const [k, p] of RATE) if ((r -= p) < 0) return k; return "N";
+  let r = rnd() * 100; for (const [k, p] of (NY && !SIM ? RATE_NY : RATE)) if ((r -= p) < 0) return k; return "N";
 }
 let CAND = [];
 function gacha(reroll) {
-  if (!reroll) { S.att++; title("初陣"); if (S.att >= 10) title("十度の挑戦"); if (S.att >= 50) title("五十度の挑戦"); if (S.att >= 100) title("百戦錬磨"); save(); }
+  if (!reroll) { S.att++; title("初陣"); if (NY) title("新春の天命"); if (S.att >= 10) title("十度の挑戦"); if (S.att >= 50) title("五十度の挑戦"); if (S.att >= 100) title("百戦錬磨"); save(); }
   const n = DAILY ? 4 : candCount(), force = !DAILY && S.noSSR >= 9;
   if (DAILY) RND = seeded(dailySeed());
   CAND = [];
@@ -1261,7 +1326,7 @@ function gacha(reroll) {
   const fakeN = shuffle(GEN.filter(g => g[2] === "N").map(g => g[0]));
   const PRO = CAND.map((c, i) => { const r = gById(c)[2]; return S.fx && (r === "UR" ? Math.random() < .6 : r === "SSR" ? Math.random() < .3 : 0) ? fakeN[i % fakeN.length] : null; });
   const front = g => `<span class="rar">${g[2]}</span><span class="fac">${g[3]}</span>${portrait(g[0])}<div class="cap"><div class="nm">${esc(g[0])}</div><div class="sk">${esc(g[9])}</div></div>`;
-  render(topbar(`${S.att}回目の出陣`) + `<div class="h2">${DAILY ? "今日の天命" : "武将ガチャ"}</div><p class="note">縁が光るカードはレア。タップしてめくろう</p>
+  render(topbar(`${S.att}回目の出陣`) + `<div class="h2">${DAILY ? "今日の天命" : NY ? "新春 天命ガチャ" : "武将ガチャ"}</div><p class="note">${NY ? "UR 2倍・SSR 1.5倍！ " : ""}縁が光るカードはレア。タップしてめくろう</p>
   <div class="cards c${n}">${CAND.map((c, i) => { const g = PRO[i] ? gById(PRO[i]) : gById(c); return `<div class="card r-${g[2]} f-${g[3]} ${glow(g[2])}" data-i="${i}"${PRO[i] ? ' data-pro="1"' : ""}><div class="in"><div class="b">天</div><div class="f">${front(g)}</div></div></div>`; }).join("")}</div>
   ${hasHigh && top.some((r, i) => (r === "SSR" || r === "UR") && !PRO[i]) ? `<button class="press" id="press"><i></i><span>天命の<br>太鼓</span></button><p class="note" id="pnote">長押しして、天に問え（タップでもOK）</p>` : `<button class="btn dark" data-a="flipall">すべてめくる</button>`}
   <div id="chooseArea"></div>${REROLL > 0 ? `<button class="btn dark" data-a="reroll">引き直す（あと${REROLL}回）</button>` : ""}`);
@@ -1304,7 +1369,7 @@ function gacha(reroll) {
   }
 }
 const gainSouls = n => CAND.forEach(c => addSoul(c, c === n ? 2 : 1));
-ACT.pickHero = b => { gainSouls(b.dataset.n); cnt("go"); newRun(b.dataset.n); S.used[R.h.name] = 1; save(); TRAIN_LEFT = 5 + ulv("train"); PREP = []; if (ulv("item")) PREP.push("item"); if (ulv("sub")) PREP.push("sub"); prep(); };
+ACT.pickHero = b => { if (NY && gById(b.dataset.n)[2] === "UR") title("福武将"); gainSouls(b.dataset.n); cnt("go"); newRun(b.dataset.n); S.used[R.h.name] = 1; save(); TRAIN_LEFT = 5 + ulv("train"); PREP = []; if (ulv("item")) PREP.push("item"); if (ulv("sub")) PREP.push("sub"); prep(); };
 let PREP = [];
 function prep() {
   const k = PREP.shift();
@@ -1408,10 +1473,10 @@ ACT.ev = b => { const c = EV.c[+b.dataset.i], m = c[2](); SFX.tap(); R.hp = Math
 function bossIntro() {
   startBattle("boss");
   const f = B.f;
-  render(topbar(STAGES[R.stage].n + "　大将戦") + stageBar() + vsScene(f) + `<div class="story"><span class="who">${esc(f.name)}</span>「${esc(f.line)}」</div>` + miniHero() + `<button class="btn red" data-a="fight">いざ、決戦</button>`);
-  SFX.drum();
+  render(topbar(STAGES[R.stage].n + "　大将戦") + stageBar() + vsScene(f) + `<div class="story"><span class="who">${esc(f.name)}</span>「${esc(f.line)}」</div>` + miniHero() + formBtns(f, "いざ、決戦"));
+  SFX.gong();
 }
-ACT.fight = () => battleScreen(null, true);
+ACT.fight = b => { if (b && b.dataset && b.dataset.f && B && FORMS[b.dataset.f]) { B.form = b.dataset.f; SFX.form(); toast(FORMS[B.form][0] + "の陣で挑む" + (B.form === bestForm(B.f) ? "（進言どおり・全能力+5%）" : "")); if (B.form === bestForm(B.f)) title("軍師の進言"); } battleScreen(null, true); };
 
 /* ---- 戦闘画面 ---- */
 let AUTO = 0, BUSY = 0;
@@ -1544,7 +1609,8 @@ ACT.rule = () => result("clear");
 ACT.uraGo = () => { R.ura = 0; R.stage = 4; heal(1); uraIntro(); };
 function uraIntro() {
   startBattle("ura"); const f = B.f;
-  render(topbar("裏の戦 " + (R.ura + 1) + "/2") + vsScene(f) + `<div class="story"><span class="who">${esc(f.name)}</span>「${esc(f.line)}」</div>` + miniHero() + `<button class="btn red" data-a="fight">挑む</button>`);
+  render(topbar("裏の戦 " + (R.ura + 1) + "/2") + vsScene(f) + `<div class="story"><span class="who">${esc(f.name)}</span>「${esc(f.line)}」</div>` + miniHero() + formBtns(f, "挑む"));
+  SFX.gong();
 }
 function uraWin() {
   title(R.ura === 0 ? "七縦七擒" : "仙界の門"); S.ura = Math.max(S.ura, R.ura + 1); save();
@@ -1579,6 +1645,26 @@ function settle(kind) {
   if (clear) { const t = R.trial || 0; if (t >= 5) title("試練の五"); if (t >= 10) title("試練の十"); if (t >= 50) title("試練の五十"); if (t >= 100) title("試練の百"); if (t >= (S.trialMax || 0)) { o.trialUp = R.clearHp >= .7 ? 2 : 1; S.trialMax = (S.trialMax || 0) + o.trialUp; } if (t && t % 5 === 0) { S.anima = (S.anima || 0) + 1; o.anima = 1; } }
   save(); return o;
 }
+// 結果をシェア用の画像（1200×630）にする
+async function shareCard(o) {
+  const c = document.createElement("canvas"); c.width = 1200; c.height = 630; const x = c.getContext("2d");
+  const ld = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = s; });
+  const [bg, pt] = await Promise.all([ld("img/bg" + sceneNo() + ".webp"), ld("img/" + String(imgNo(o.name)).padStart(2, "0") + ".webp" + IV)]);
+  x.fillStyle = "#120d0b"; x.fillRect(0, 0, 1200, 630);
+  if (bg) { const k = Math.max(1200 / bg.width, 630 / bg.height); x.drawImage(bg, (1200 - bg.width * k) / 2, (630 - bg.height * k) / 2, bg.width * k, bg.height * k); }
+  let gr = x.createLinearGradient(0, 0, 1200, 0); gr.addColorStop(0, "rgba(10,6,5,.92)"); gr.addColorStop(.55, "rgba(10,6,5,.7)"); gr.addColorStop(1, "rgba(10,6,5,.15)"); x.fillStyle = gr; x.fillRect(0, 0, 1200, 630);
+  if (pt) { x.save(); x.shadowColor = RCOL[o.rar] || "#dcb565"; x.shadowBlur = 40; x.drawImage(pt, 690, 10, 496, 620); x.restore(); }
+  const M = "'Hiragino Mincho ProN','Yu Mincho','YuMincho','Noto Serif JP',serif", G = "#dcb565";
+  x.strokeStyle = G; x.lineWidth = 4; x.strokeRect(18, 18, 1164, 594);
+  x.fillStyle = G; x.font = "700 34px " + M; x.fillText("三国ドパ伝", 60, 92);
+  x.fillStyle = "#fff"; x.font = "900 112px " + M; x.fillText(o.msg, 56, 232);
+  x.fillStyle = "#f2eee6"; x.font = "700 40px " + M; x.fillText(o.name + "（" + o.rar + "）", 60, 312);
+  x.font = "400 30px " + M; x.fillStyle = "#e8dccb"; x.fillText("到達：" + o.reached, 60, 368);
+  const st = [["戦力", fmt(o.pw)], ["最大ダメージ", fmt(o.maxDmg)], ["討ち取り", String(o.kills)]];
+  st.forEach(([l, v], i) => { const X = 60 + i * 210; x.fillStyle = "#a9a299"; x.font = "400 22px " + M; x.fillText(l, X, 440); x.fillStyle = G; x.font = "900 44px " + M; x.fillText(v, X, 492); });
+  x.fillStyle = "#a9a299"; x.font = "400 24px " + M; x.fillText(o.att + "回目の挑戦　hibitool.com/sangoku/", 60, 572);
+  try { return await new Promise(r => c.toBlob(r, "image/png")); } catch (e) { return null; }
+}
 function result(kind) {
   TAUTO = 0;
   if (SIM) { R.end = kind; return; }
@@ -1596,12 +1682,46 @@ function result(kind) {
   ${kept.length ? lootBox(kept.slice(0, 3)) + (kept.length > 3 ? `<p class="note">ほか${kept.length - 3}個</p>` : "") : ""}
   <button class="btn red" data-a="go">もう一度出陣する</button>
   <div class="row"><button class="btn dark" data-a="shop">軍議所<small>${fmt(S.pts)}pt</small></button><button class="btn dark" data-a="equip">装備<small>戦利品${kept.length}個</small></button></div>
-  <div class="row"><button class="btn dark" data-a="share">Xでシェア</button><button class="btn dark" data-a="home">ホームへ</button></div>`);
+  <div class="row"><button class="btn dark" data-a="share">シェアする<small>画像つき</small></button><button class="btn dark" data-a="shareImg">画像を保存</button></div><button class="btn dark" data-a="home">ホームへ</button>`);
   countUp($("gainNum"), gain, "+"); if (gain > 0) { rain(GOLDS, gain > 300 ? 45 : 25); const ti = setInterval(() => tone(1400 + Math.random() * 400, 0, .04, "square", .03), 60); setTimeout(() => clearInterval(ti), 1100 / SPD); }
   if (news.length) setTimeout(() => { bigCut(null, "自己ベスト更新", news.join("・"), "rainbow", 1300); rain(RAINBOW, 35); }, (after > before ? 3200 : 1400) / SPD);
   if (after > before) setTimeout(() => { if (!bigCut(R.h.name, "熟練 Lv" + after, bn + "の全能力+" + masB(after) + "%", "gold", 1200)) cutin(R.h.name, "熟練 Lv" + after, bn + "の全能力+" + masB(after) + "%", "gold"); }, 1600 / SPD);
-  ACT.share = () => { const t = `三国ドパ伝 ${S.att}回目の挑戦\n${R.h.name}で「${reached}」まで到達（戦力${fmt(pw)}）\n#三国ドパ伝`; open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(t) + "&url=" + encodeURIComponent(location.href.split("?")[0]), "_blank", "noopener"); };
+  const sd = { msg, reached, pw, name: R.h.name, rar: R.h.rar, kills: R.kills, maxDmg: R.maxDmg || 0, att: S.att };
+  const stext = `三国ドパ伝 ${S.att}回目の挑戦\n${R.h.name}で「${reached}」まで到達\n戦力${fmt(pw)}・最大ダメージ${fmt(sd.maxDmg)}・討ち取り${R.kills}\n#三国ドパ伝`, surl = location.href.split("?")[0];
+  ACT.share = async () => {
+    try { const bl = await shareCard(sd), file = bl && new File([bl], "sangoku.png", { type: "image/png" });
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: stext + "\n" + surl }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
+    open("https://twitter.com/intent/tweet?text=" + encodeURIComponent(stext) + "&url=" + encodeURIComponent(surl), "_blank", "noopener");
+  };
+  ACT.shareImg = async () => { const bl = await shareCard(sd); if (!bl) { toast("画像を作れなかった"); return; } const a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "sangoku-" + S.att + ".png"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast("画像を保存した"); };
 }
+
+/* ---- 列伝（図鑑で武将を押すと開く） ---- */
+const BIO = {"呂布": "後漢末の猛将。丁原・董卓と主を替えながら「人中に呂布あり」とうたわれた。最後は下邳で曹操に敗れる。", "曹操": "魏の礎を築いた乱世の奸雄。官渡で袁紹を破って華北を制した。兵法書に注をつけ、詩人としても名高い。", "劉備": "蜀漢の初代皇帝。むしろ売りから身を起こし、関羽・張飛と義兄弟の契りを結ぶ。三顧の礼で諸葛亮を迎えた。", "関羽": "劉備の義弟。長いひげと青龍偃月刀で知られる。義に厚い武将として、のちに神としてまつられた。", "諸葛亮": "字は孔明。「臥龍」と呼ばれた軍師。天下三分の計を説いて劉備に仕え、蜀の丞相として北伐を重ねた。", "張飛": "劉備の義弟。長坂橋でただ一騎、曹操の大軍をにらみ返したという豪傑。酒好きで気性が激しい。", "趙雲": "字は子龍。長坂で劉備の子を抱いて敵中を駆け抜けた。冷静で忠義に厚い蜀の名将。", "孫策": "「小覇王」と呼ばれた孫堅の長男。数年で江東を平らげ、弟の孫権に呉の土台を残して若くして世を去る。", "周瑜": "孫策の義兄弟で呉の大都督。赤壁の戦いで火計を用い、曹操の大軍を破った。音楽にも通じた美周郎。", "司馬懿": "魏の重臣。五丈原で諸葛亮と向き合い、守りを固めて持久戦に持ちこんだ。のちの晋の礎を築く。", "馬超": "西涼の若き猛将。父の仇として曹操に挑み、のちに劉備に仕えて五虎大将の一人に数えられる。", "夏侯惇": "曹操の挙兵から仕えた一族の将。戦で片目を失っても退かなかったという魏の重鎮。", "孫権": "呉の初代皇帝。父と兄の跡を継ぎ、赤壁で劉備と手を組んで曹操を退けた。長く江東を治めた君主。", "黄忠": "老いてますます盛んな弓の名手。定軍山の戦いで魏の夏侯淵を討ち、五虎大将の一人となった。", "典韋": "曹操の親衛隊長。大きな双戟を振るう怪力の持ち主で、宛城で主君を守って立ったまま倒れたという。", "許褚": "「虎痴」と呼ばれた曹操の護衛。馬超と一騎打ちを演じたという怪力の将。", "甘寧": "もとは江賊の頭。呉に仕え、わずか百騎で曹操の陣に夜襲をかけた豪胆な将。", "太史慈": "信義を重んじる弓の名手。孫策と一騎打ちで渡り合い、のちにその配下となった。", "陸遜": "呉の名将。若くして大都督となり、夷陵の戦いで劉備の大軍を火計で破った。", "郭嘉": "曹操が深く信頼した軍師。先を見通す策で河北の平定を支えたが、若くして病に倒れた。", "張遼": "魏の勇将。合肥の戦いでわずかな兵を率いて孫権の大軍を破り、その名は江東で恐れられた。", "姜維": "諸葛亮に才を見こまれた若き将。師の死後もその志を継いで北伐を続けた。", "魏延": "蜀の勇将。漢中の守りを任されるほどの武勇を持つが、気性の激しさから孤立していった。", "龐統": "「鳳雛」と呼ばれた軍師。諸葛亮と並び称され、劉備の入蜀を助けたが、落鳳坡に散った。", "黄蓋": "孫家三代に仕えた老将。赤壁で偽りの降伏を申し出て、火を放った船で曹操の船団に突っこんだ。", "程普": "孫堅の代から仕えた呉の宿将。赤壁では周瑜とともに軍を率いた。", "于禁": "魏の古参の将。規律に厳しい名将だったが、樊城で関羽に敗れて降った。", "楽進": "小柄ながらいつも先陣を切った魏の猛将。張遼らとともに合肥を守った。", "呂蒙": "呉の将。武ばかりだったが学問に励み、「もう呉にいたころの阿蒙ではない」と言われるまでに成長した。", "関平": "関羽の子。父とともに戦い続け、最後まで運命をともにした。", "周泰": "身を挺して孫権を守り、全身に数えきれない傷を負った呉の忠臣。", "孫堅": "「江東の虎」。孫策・孫権の父で、董卓を討つ連合軍では先陣を切って洛陽に入った。", "徐晃": "大斧を振るう魏の名将。樊城の救援で関羽の包囲を破った。", "張郃": "もとは袁紹の将。のちに魏に仕え、変幻自在の用兵で諸葛亮を苦しめた。", "荀彧": "「王佐の才」と評された曹操の参謀。多くの人材を推して、魏の土台を整えた。", "孫尚香": "孫権の妹。武芸を好み、劉備に嫁いだ。侍女たちにも刀を持たせていたという。", "黄月英": "諸葛亮の妻。才女として知られ、さまざまな工夫を夫に授けたという言い伝えが残る。", "甄姫": "美しさと才知で知られた女性。のちに魏の文帝・曹丕の妻となった。", "魯粛": "呉の重臣。劉備との同盟を説いて赤壁の勝利を導き、周瑜の跡を継いだ。", "貂蝉": "演義に登場する美女。王允の策で董卓と呂布の仲を裂いた「連環の計」の立役者。", "華佗": "伝説の名医。薬で眠らせて手術をしたと伝わる。関羽の骨を削って治した話は演義から。", "義勇兵": "黄巾の乱のころ、故郷を守るために立ち上がった名もなき兵。天下はこうした人々に支えられた。", "村の若者": "鍬を槍に持ちかえた村の若者。乱世では、名もない者が英雄になることもある。", "黄巾兵": "張角の教えを信じ、黄色い頭巾をつけて立ち上がった民。「蒼天すでに死す」と唱えた。", "一般武官": "どの軍にもいた叩き上げの武官。目立たないが、戦はこうした将がいてこそ回る。", "文官": "帳簿と兵糧を預かる文官。腕っぷしは弱いが、知恵で軍を支える。"};
+const bioOf = n => BIO[n] || (EVOBASE[n] ? baseName(n) + "が覚醒した姿。" + (BIO[EVOBASE[n]] || "") : "");
+ACT.bio = b => {
+  const n = b.dataset.n, g = gById(n); if (!g) return; SFX.tap();
+  const bs = EVOBASE[n] || n, cs = COMBOS.filter(c => c[1].includes(bs)), got = S.combo || {};
+  $("mbox").innerHTML = `<div class="mhd"><b>列伝　${esc(n)}</b><button class="chip" data-m="close">とじる</button></div>
+  <div class="r-${g[2]} f-${g[3]}"><div class="tp fc">${portrait(n)}</div></div>
+  <p class="note" style="margin:0"><span style="color:${RCOL[g[2]]}">${g[2]}</span>・${esc(g[3])}${S.used[n] ? "・主将にした" : ""}${masLv(bs) ? "・熟練" + masLv(bs) : ""}${starLv(bs) ? "・★" + starLv(bs) : ""}</p>
+  <div class="bio">${esc(bioOf(n))}<q>${esc(g[14])}</q><div class="sk">技：${esc(g[9])}（${esc(g[10])}）<br>必殺：${esc(g[12])}</div>
+  ${cs.length ? `<div class="sk">絆：${cs.map(c => `<span style="color:${got[c[0]] ? "var(--gold)" : "inherit"}">${esc(c[0])}</span>（${esc(c[1].filter(x => x !== bs).join("・"))}）`).join("、")}</div>` : ""}</div>
+  <p class="note">史実や演義をもとにした紹介です。</p>`;
+  $("modal").hidden = false;
+};
+
+/* ---- はじめての案内（初回だけ。遊び方からもう一度見られる） ---- */
+const TUT = [["天", "武将ガチャ", "候補の中から主将を1人選びます。縁が光るカードはレア。SSR以上がいると「天命の太鼓」が鳴ります。", "呂布"],
+ ["修", "修行と分かれ道", "カードを選んで能力を上げ、道を選んで進みます。体力は戦いのあとも持ち越すので、休むか攻めるかが勝負どころ。大将の前では陣形を選べます。", "諸葛亮"],
+ ["戦", "戦闘", "攻撃・計略・防御・必殺で戦います。「⚠次は強攻撃」が出たら防御。負けても天命ポイントがたまり、軍議所で強くなって再挑戦できます。", "関羽"]];
+function tutorial(i) {
+  i = i || 0; const t = TUT[i];
+  $("mbox").innerHTML = `<div class="mhd"><b>はじめての案内 ${i + 1}/${TUT.length}</b><button class="chip" data-m="close">とじる</button></div><div class="tut"><div class="tk">${t[0]}</div><div class="tp fc">${portrait(t[3])}</div><h3>${t[1]}</h3><p>${t[2]}</p></div><div class="dots">${TUT.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>${i < TUT.length - 1 ? `<button class="btn red" data-a="tut" data-i="${i + 1}">次へ</button>` : `<button class="btn red" data-a="tutEnd">はじめる</button>`}`;
+  $("modal").hidden = false; S.tut = 1; save();
+}
+ACT.tut = b => { SFX.tap(); tutorial(+b.dataset.i); }; ACT.tutEnd = () => { SFX.tap(); $("modal").hidden = true; };
+ACT.tutAgain = () => tutorial(0);
 
 /* ---- 図鑑・遊び方 ---- */
 let ZT = "gen";
@@ -1610,7 +1730,7 @@ ACT.zt = b => { ZT = b.dataset.t; zukan(); };
 function zukan() {
   const all = GEN.concat(Object.values(EVO));
   let body = "";
-  if (ZT === "gen") body = `<p class="note">出会った武将 ${all.filter(g => S.seen[g[0]]).length}/${all.length}（★は主将にした武将）</p><div class="zk">${all.map(g => S.seen[g[0]] ? `<div class="r-${g[2]} f-${g[3]}"><span class="zp">${portrait(g[0])}</span>${esc(g[0])}${S.used[g[0]] ? "★" : ""}<br><span style="color:${RCOL[g[2]]}">${g[2]}</span>${!EVOBASE[g[0]] && masLv(g[0]) ? `<span style="color:var(--gold)"> 熟練${masLv(g[0])}</span>` : ""}${!EVOBASE[g[0]] && starLv(g[0]) ? `<span style="color:var(--gold)"> 星${starLv(g[0])}</span>` : ""}</div>` : `<div class="no"><b>？</b>？？？</div>`).join("")}</div><p class="note">進化する武将がいるらしい。覚醒の修行がカギ……</p>`;
+  if (ZT === "gen") body = `<p class="note">出会った武将 ${all.filter(g => S.seen[g[0]]).length}/${all.length}（★は主将にした武将）</p><div class="zk">${all.map(g => S.seen[g[0]] ? `<div class="r-${g[2]} f-${g[3]}" data-a="bio" data-n="${esc(g[0])}" style="cursor:pointer"><span class="zp">${portrait(g[0])}</span>${esc(g[0])}${S.used[g[0]] ? "★" : ""}<br><span style="color:${RCOL[g[2]]}">${g[2]}</span>${!EVOBASE[g[0]] && masLv(g[0]) ? `<span style="color:var(--gold)"> 熟練${masLv(g[0])}</span>` : ""}${!EVOBASE[g[0]] && starLv(g[0]) ? `<span style="color:var(--gold)"> 星${starLv(g[0])}</span>` : ""}</div>` : `<div class="no"><b>？</b>？？？</div>`).join("")}</div><p class="note">武将を押すと列伝が読めます。進化する武将がいるらしい。覚醒の修行がカギ……</p>`;
   else if (ZT === "foe") { const fs = [...new Set(STAGES.flatMap(s => [...s.foes, s.elite, s.boss[0]]).concat(["孫劉連合軍", "諸葛亮"], URA.map(u => u.n)))]; body = `<div class="zk">${fs.map(n => S.foes[n] ? `<div><span class="zp">${portrait(n)}</span>${esc(n)}</div>` : `<div class="no"><b>？</b>？？？</div>`).join("")}</div>`; }
   else if (ZT === "rec") { const rc = S.rec || {}, md = rc.maxDmg; const row = (l, v, sub) => `<div class="rec"><span>${l}${sub ? `<small>${sub}</small>` : ""}</span><b>${v}</b></div>`;
     const top = Object.entries(S.mas || {}).sort((a, b) => b[1] - a[1]).slice(0, 5);
@@ -1627,9 +1747,12 @@ ACT.help = () => render(topbar() + `<div class="h2">遊び方</div><div class="p
 <h3>4. 戦闘</h3>攻撃・計略（知力で守り無視。使うと数ターン待つ）・一騎打ち（博打の大ダメージ）・防御（強攻撃の前に）・必殺（ゲージがたまったら）・撤退。「⚠次は強攻撃」が出たら防御がおすすめ。オートや倍速もあります。
 <h3>5. 副将と絆</h3>副将は連携攻撃で助けてくれます（最大3人）。遠征中は右上の「編成」で、副将・発動中の絆・あと少しで発動する絆をいつでも見返せます。主将と副将（や名品）の組み合わせで「絆」が発動します。劉備・関羽・張飛で「桃園の誓い」、劉備と諸葛亮で「水魚の交わり」、孫策と周瑜で「断金の交わり」など31種類。ガチャで主将を選ぶときに絆の相手が表示され、人材登用では絆が発動する武将に印がつきます。<h3>名品</h3>名品は赤兎馬や青龍偃月刀など12種類。
 <h3>やり込み</h3><b>軍議所</b>：遠征でたまる天命ポイントで、体力や武力などをLv300まで上げられます。<br><b>装備</b>：武器・防具・馬・兵書の4か所。並・良・優・極・神・天の6段階で、強化と打ち直しができます。同じ四神（青龍・白虎など）を2つ、4つそろえると追加効果。<br><b>将星</b>：ガチャで出会った武将の将魂で★20まで。★5、★10、★15で特別な効果。<br><b>熟練度</b>：同じ武将で戦うほど上がり、Lv99まで。<br><b>天命の試練</b>：天下統一するたびに次が開きます。上限はありません。<br><b>無限の戦</b>：天下統一のあとに挑める、終わりのない連戦。<br><b>転生</b>：軍議所の強化を手放すかわりに、ずっと残る「天運」を得ます。何度でもできます。<br><b>任務と功績</b>：今日の任務は毎日入れかわり、功績は達成するたびに次の段が出ます。
-<h3>6. 天下統一のその先</h3>五丈原を越えて天下を獲ると、「天下を治める」「裏の戦へ」「無限の戦へ」から選べます。<h3>演出</h3>右上の「設定」で、なし・ひかえめ・しっかりから選べます。
+<h3>6. 天下統一のその先</h3>五丈原を越えて天下を獲ると、「天下を治める」「裏の戦へ」「無限の戦へ」から選べます。<h3>演出</h3>右上の「設定」で、なし・ひかえめ・しっかり・ド派手から選べます。音のあり・なしも切り替えられます。
+<h3>陣形</h3>大将戦と裏の戦の前に、鶴翼（攻め）・魚鱗（守り）・長蛇（計略と必殺）から選べます。◎がついた「軍師の進言」の陣形にすると、さらに全能力+5%。
+<h3>列伝</h3>図鑑で武将を押すと、その武将の紹介・セリフ・技・絆の相手が読めます。
+<h3>正月の催し</h3>12月29日〜1月7日は「新春 天命ガチャ」。URの出る確率が2倍、SSRが1.5倍になり、毎日お年玉（天命ポイントと鉄）がもらえます。限定の称号もあります。
 <h3>ご注意</h3>史実や演義の人物をもとにした創作のゲームです。データはこの端末のブラウザだけに保存します。
-</div><button class="btn dark" data-a="home">もどる</button>`);
+</div><button class="btn dark" data-a="tutAgain">はじめての案内をもう一度見る</button><button class="btn dark" data-a="home">もどる</button>`);
 
 /* ============ 調整用の自動プレイ（?sim=回数） ============ */
 async function simRun() {
@@ -1730,12 +1853,15 @@ if (META) { // 長く遊んだときの伸び方を見る：?sim=1&meta=回数
   } else if (t === "lucky") { S.pts = 20000; S.up = {}; shop(); setTimeout(() => app.querySelector('[data-n="9999"]').click(), 300); setTimeout(() => { document.title = "LUCKY pts=" + S.pts + " lv=" + sumUp() + " reel=" + $("reel").textContent; }, 3500);
   } else if (t === "qall") { S.day = { d: today(), done: {}, go: 5, kill: 40, boss: 9, ult: 20 }; S.rec = { kills: 500, ult: 100 }; S.cnt = { boss: 50, drop: 100 }; S.clears = 3; quest(); const n = claimable(); setTimeout(() => app.querySelector('[data-a="qAll"]').click(), 300); setTimeout(() => { document.title = "QALL before=" + n + " after=" + claimable() + " pts=" + S.pts + " msg=" + app.querySelector(".note").textContent; }, 1500);
   } else if (t === "bigcut") { S.fx = 3; home(); S.spd = SPD = 1; const st = document.createElement("style"); st.textContent = "#big,#big *,#big *::before{animation-delay:-450ms!important;animation-play-state:paused!important}"; document.head.appendChild(st); bigCut("関羽", "青龍偃月", "必殺", "gold", 1300);
+  } else if (t === "tut") { home(); tutorial(+(location.search.match(/ti=(\d)/) || [0, 0])[1]);
+  } else if (t === "bio") { for (const g of GEN) S.seen[g[0]] = 1; ZT = "gen"; zukan(); ACT.bio({ dataset: { n: (decodeURIComponent((location.search.match(/n=([^&]+)/) || [0, "%E9%96%A2%E7%BE%BD"])[1])) } });
+  } else if (t === "card") { newRun("関羽"); R.kills = 12; R.maxDmg = 98765; R.stage = 5; R.cleared = 1; shareCard({ msg: "天下統一", reached: "天下統一", pw: 123456, name: "関羽", rar: "UR", kills: 12, maxDmg: 98765, att: 42 }).then(bl => { const u = URL.createObjectURL(bl); document.body.innerHTML = `<img src="${u}" style="width:100%">`; });
   } else if (t === "gacha") { S.best = 2; S.noSSR = 9; gacha(); document.querySelectorAll(".card").forEach(c => c.classList.add("open")); }
   else { newRun("関羽"); addSub("張飛"); addSub("劉備"); addItem("赤兎馬"); R.stage = 1; R.step = 1;
     if (t === "train") { TRAIN_LEFT = 3; train(); } else if (t === "stars") { R = null; ST = "all"; for (const g of GEN) { S.soul[g[0]] = 1; S.seen[g[0]] = 1; } S.anima = 0; stars(); } else if (t === "shop") { S.pts = 480; S.up = { hp: 2, atk: 1, train: 1 }; R = null; shop(); } else if (t === "home2") { S.pts = 480; S.trialMax = 3; S.trial = 2; S.clears = 2; S.best = 5; S.att = 41; home(); } else if (t === "res2") { S.mas = { "関羽": 30 }; R.kills = 9; R.stage = 3; result("lose"); } else if (t === "party") { addSub("趙雲"); mapScreen(); ACT.party(); } else if (t === "recruit") { R.subs = []; R.h = mkHero("劉備"); recruit(); } else if (t === "map") mapScreen(); else if (t === "event") { eventScreen(); }
     else if (t === "battle") { battleScreen("battle"); B.g = 4; turn("atk"); turn("atk"); drawBattle([["c", "会心！ 関羽の攻撃！ 312のダメージ"], ["d", "強攻撃！ 敵の攻撃 88のダメージ"]]); }
     else if (t === "result") { R.kills = 7; result("lose"); } }
-} else home();
+} else { home(); if (!S.tut && !S.att) setTimeout(() => tutorial(0), 400); }
 </script>
 </body>
 </html>
