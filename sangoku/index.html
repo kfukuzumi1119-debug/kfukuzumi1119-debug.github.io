@@ -317,7 +317,8 @@ body.calm .scene .fig img,body.calm .scene .emb{animation:none}
 .about .shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}.about .shots img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["VideoGame", "WebApplication"], "name": "三国ドパ伝", "url": "https://hibitool.com/sangoku/", "description": "三国志の武将をガチャで引き、修行カードと分かれ道を選びながら黄巾の乱から五丈原まで戦い抜く、ブラウザで遊べる無料のローグライクゲーム。天下統一できるのはひと握り。何度倒れても、天下は引き直せる。", "image": "https://hibitool.com/sangoku/og-image.png", "genre": "ローグライク", "gamePlatform": "Webブラウザ", "applicationCategory": "GameApplication", "operatingSystem": "Web", "playMode": "https://schema.org/SinglePlayer", "inLanguage": "ja", "author": {"@type": "Person", "name": "けんつ", "url": "https://hibitool.com/about.html"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "無料で遊べますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料です。会員登録もアプリのインストールもいりません。ブラウザで開けばすぐに遊べます。"}}, {"@type": "Question", "name": "遊んだ記録はどこに残りますか？", "acceptedAnswer": {"@type": "Answer", "text": "お使いの端末のブラウザの中に保存されます。ブラウザの閲覧データを消すと、記録も一緒に消えます。"}}, {"@type": "Question", "name": "負けたら最初からですか？", "acceptedAnswer": {"@type": "Answer", "text": "遠征は最初からですが、たまった天命ポイントは残ります。軍議所で体力や武力を上げてから、もう一度挑戦できます。"}}, {"@type": "Question", "name": "戦闘のコツはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "「⚠次は強攻撃」と出たら防御を選ぶのが基本です。守りの固い敵には、守りを無視する計略が向いています。"}}, {"@type": "Question", "name": "音や演出は変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "右上の「設定」で、音のあり・なしと、演出の強さを4段階から選べます。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "無料で遊べますか？", "acceptedAnswer": {"@type": "Answer", "text": "無料です。会員登録もアプリのインストールもいりません。ブラウザで開けばすぐに遊べます。"}}, {"@type": "Question", "name": "遊んだ記録はどこに残りますか？", "acceptedAnswer": {"@type": "Answer", "text": "お使いの端末のブラウザの中に保存されます。ブラウザの閲覧データを消すと、記録も一緒に消えます。"}}, {"@type": "Question", "name": "負けたら最初からですか？", "acceptedAnswer": {"@type": "Answer", "text": "遠征は最初からですが、たまった天命ポイントは残ります。軍議所で体力や武力を上げてから、もう一度挑戦できます。"}}, {"@type": "Question", "name": "戦闘のコツはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "「⚠次は強攻撃」と出たら防御を選ぶのが基本です。守りの固い敵には、守りを無視する計略が向いています。"}}, {"@type": "Question", "name": "音や演出は変えられますか？", "acceptedAnswer": {"@type": "Answer", "text": "右上の「設定」で、音のあり・なしと、演出の強さを4段階から選べます。"}}, {"@type": "Question", "name": "副将は何人まで連れていけますか？", "acceptedAnswer": {"@type": "Answer", "text": "3人までです。分かれ道の「人材登用」で、3人の候補から1人ずつ選びます。主将と縁のある武将がいたら、絆がつながるか試してみてください。"}}]}</script>
+<style>.tsukaikata ol,.tsukaikata ul{margin:4px 0 14px;padding-left:1.5em}.tsukaikata li{margin:5px 0;line-height:1.75}</style>
 </head>
 <body>
 <div class="bgl on" id="bgA" style="--img:url(img/bg6.webp)"></div><div class="bgl" id="bgB"></div>
@@ -325,7 +326,7 @@ body.calm .scene .fig img,body.calm .scene .emb{animation:none}
 <div id="flash"></div><div id="bk"></div><div id="ult"><div class="gl"></div><div class="rl"></div><img alt=""><div class="bar1"></div><div class="bar2"></div><div class="tx"><small></small><b></b></div></div><div id="big"><div class="bd"></div><img alt=""><div class="tx"><b></b><small></small></div></div>
 <div id="cut" role="status"><div id="cutK"></div><div><b id="cutT"></b><small id="cutS"></small></div></div>
 <div class="wrap" id="app"></div>
-<section class="about">
+<section class="tsukaikata about">
   <h1>三国ドパ伝：無料で遊べる三国志のローグライクゲーム</h1>
   <p>三国ドパ伝は、三国志の武将をガチャで引き、修行と分かれ道を選びながら、黄巾の乱から五丈原まで戦い抜くブラウザゲームです。1回ごとに引ける武将も進む道も変わります。倒れても天命ポイントがたまり、少しずつ強くなって天下統一を目指せます。</p>
   <div class="shots">
@@ -346,6 +347,14 @@ body.calm .scene .fig img,body.calm .scene .emb{animation:none}
     <li><b>やり込み</b>：装備や武将の育成、敵が強くなる「天命の試練」、天下統一のあとに挑める「無限の戦」があります。</li>
     <li><b>列伝</b>：図鑑で武将を選ぶと、その人の紹介とセリフ、技が読めます。</li>
   </ul>
+  <h2>こんな人・こんなときに</h2>
+  <ul>
+    <li><b>三国志に詳しくない人</b>：黄巾の乱から五丈原まで、時代の順に章が進みます。気になった武将を図鑑の「列伝」で読むと、だれとだれが仲間で、どこで戦ったのかが少しずつつながります。</li>
+    <li><b>短い休憩に遊びたいとき</b>：指で選ぶだけで進み、素早い操作はいりません。急かされる場面がないので、途中で手を止めてもかまいません。</li>
+    <li><b>毎回ちがう組み立てを考えたい人</b>：主将、副将、修行のカード、名品の組み合わせで戦い方が変わります。武力の高い武将でも、知力を伸ばして計略で戦う遊び方ができます。</li>
+  </ul>
+  <h2>最初の1回を進めるコツ</h2>
+  <p>はじめは体力を減らさないことを優先します。分かれ道の「陣営で休む」は体力を50%回復するので、大将戦の前に選ぶと余裕が出ます。陣形に迷ったら、◎の付いた軍師の進言を選べば全能力が5%上がります。守りの「魚鱗」は受けるダメージが20%減るかわりに、攻撃が5%下がります。倒れたら、たまった天命ポイントを軍議所で使います。最初は体力が増える「兵糧の備え」が、少ないポイントで買えて効果も分かりやすい強化です。</p>
   <h2>よくある質問</h2>
   <dl>
     <dt>無料で遊べますか？</dt><dd>無料です。会員登録もアプリのインストールもいりません。ブラウザで開けばすぐに遊べます。</dd>
@@ -353,6 +362,8 @@ body.calm .scene .fig img,body.calm .scene .emb{animation:none}
     <dt>負けたら最初からですか？</dt><dd>遠征は最初からですが、たまった天命ポイントは残ります。軍議所で体力や武力を上げてから、もう一度挑戦できます。</dd>
     <dt>戦闘のコツはありますか？</dt><dd>「⚠次は強攻撃」と出たら防御を選ぶのが基本です。守りの固い敵には、守りを無視する計略が向いています。</dd>
     <dt>音や演出は変えられますか？</dt><dd>右上の「設定」で、音のあり・なしと、演出の強さを4段階から選べます。</dd>
+    <dt>副将は何人まで連れていけますか？</dt>
+    <dd>3人までです。分かれ道の「人材登用」で、3人の候補から1人ずつ選びます。主将と縁のある武将がいたら、絆がつながるか試してみてください。</dd>
   </dl>
 </section>
 <footer><a href="https://hibitool.com/">日々のツール（hibitool.com）</a> ・ <a href="https://hibitool.com/yomimono/">読み物</a> ・ <a href="https://hibitool.com/about.html">運営者情報</a> ・ <a href="https://hibitool.com/contact.html">お問い合わせ</a> ・ <a href="https://hibitool.com/privacy.html">プライバシーポリシー</a></footer>
