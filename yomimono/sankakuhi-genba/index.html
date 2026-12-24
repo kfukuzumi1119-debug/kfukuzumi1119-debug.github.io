@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#24466b">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "現場で使う三角比と勾配の換算：早見表と計算例", "description": "勾配を％・角度・1/n・1000mmあたりの高さで換算した早見表と換算式、sin・cos・tan を使ったテーパーの直径差、C面取りの斜辺、傾いた基準からの穴の位置など、製造や建築の現場でよく出る計算を例つきでまとめました。", "datePublished": "2026-11-26", "dateModified": "2026-12-23", "author": {"@type": "Person", "name": "けんつ", "url": "https://hibitool.com/about.html"}, "publisher": {"@type": "Organization", "name": "hibitool", "url": "https://hibitool.com/", "logo": {"@type": "ImageObject", "url": "https://hibitool.com/icon-192.png"}}, "mainEntityOfPage": "https://hibitool.com/yomimono/sankakuhi-genba/", "inLanguage": "ja"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "現場で使う三角比と勾配の換算：早見表と計算例", "description": "勾配を％・角度・1/n・1000mmあたりの高さで換算した早見表と換算式、sin・cos・tan を使ったテーパーの直径差、C面取りの斜辺、傾いた基準からの穴の位置など、製造や建築の現場でよく出る計算を例つきでまとめました。", "datePublished": "2026-11-26", "dateModified": "2026-11-26", "author": {"@type": "Person", "name": "けんつ", "url": "https://hibitool.com/about.html"}, "publisher": {"@type": "Organization", "name": "hibitool", "url": "https://hibitool.com/", "logo": {"@type": "ImageObject", "url": "https://hibitool.com/icon-192.png"}}, "mainEntityOfPage": "https://hibitool.com/yomimono/sankakuhi-genba/", "inLanguage": "ja"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "hibitool", "item": "https://hibitool.com/"}, {"@type": "ListItem", "position": 2, "name": "読み物", "item": "https://hibitool.com/yomimono/"}, {"@type": "ListItem", "position": 3, "name": "現場で使う三角比と勾配の換算：早見表と計算例", "item": "https://hibitool.com/yomimono/sankakuhi-genba/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "勾配の「%」と角度はどう換算しますか？", "acceptedAnswer": {"@type": "Answer", "text": "勾配% ＝ tan θ × 100 です。5%なら tan θ ＝ 0.05 で、角度は約2.86°です。"}}, {"@type": "Question", "name": "100%の勾配は何度ですか？", "acceptedAnswer": {"@type": "Answer", "text": "45°です。水平に100進んで100上がる勾配で、垂直（90°）は％では表せません。"}}, {"@type": "Question", "name": "45°の面取りの斜めの長さは？", "acceptedAnswer": {"@type": "Answer", "text": "C寸法の約1.414倍（√2倍）です。C1なら約1.41mm、C2なら約2.83mmです。"}}]}</script>
 <style>
@@ -75,7 +75,7 @@ footer a{color:var(--muted)}
 <main class="wrap">
 <p class="crumb"><a href="/">hibitool</a> ＞ <a href="/yomimono/">読み物</a> ＞ 現場で使う三角比と勾配の換算：早見表と計算例</p>
 <h1>現場で使う三角比と勾配の換算：早見表と計算例</h1>
-<p class="meta">2026.11.26 公開・2026.12.23 更新　文：けんつ</p>
+<p class="meta">2026.11.26 公開　文：けんつ</p>
 <p class="lead">図面には「1/50」、道路標識には「10%」、加工の指示には「3°」。勾配の表し方は場面によってばらばらで、換算には sin・cos・tan が欠かせません。三角比メーカーを作るときに整理した、勾配の換算表と、現場でよく出る三角比の計算例をまとめます。</p>
 <nav class="toc"><b>この記事の内容</b><ol><li><a href="#s1">まず覚えておく3つの式</a></li><li><a href="#s2">よく使う角度の値</a></li><li><a href="#s3">例1：勾配の角度</a></li><li><a href="#s4">例2：テーパーの直径の差</a></li><li><a href="#s5">例3：C面取りの斜めの長さ</a></li><li><a href="#s6">例4：傾いた基準からの穴の位置</a></li><li><a href="#s7">例5：斜めの長さから水平の長さ</a></li><li><a href="#s8">間違えやすいポイント</a></li><li><a href="#koubai">勾配の表し方は4種類</a></li><li><a href="#s10">％から角度・1/n への換算表</a></li><li><a href="#s11">角度から％への換算表</a></li><li><a href="#s12">勾配の換算の式</a></li><li><a href="#s13">勾配の間違えやすい点</a></li><li><a href="#s14">勾配の現場での使いどころ</a></li><li><a href="#s15">計算ツールを使う</a></li><li><a href="#s16">まとめ</a></li><li><a href="#faq">よくある質問</a></li></ol></nav>
 <h2 id="s1">まず覚えておく3つの式</h2>
@@ -126,6 +126,7 @@ footer a{color:var(--muted)}
 <p>％は「水平の長さ」に対する高さです。斜面に沿った長さで割ると、急な勾配ほど小さめの値になってしまいます。</p>
 <h2 id="s14">勾配の現場での使いどころ</h2>
 <ul><li><strong>床や土間の水勾配</strong>：水が流れるように付ける勾配です。1/100〜1/50（1〜2%）程度がよく使われますが、場所や仕上げによって決まりが違うので、設計の指示に従ってください。</li><li><strong>スロープ</strong>：車いす用のスロープは、法令やガイドラインで勾配の上限が決まっています（屋内で1/12以下などの例があります）。計画するときは、最新の基準を確かめてください。</li><li><strong>加工の傾斜面</strong>：図面の角度指示を、治具の高さに直すときに使います。長さ200mmで3°なら、高さは200×tan3°＝約10.5mmです。</li></ul>
+<!-- 体験・実測（TODO-taiken.md）: 現場で使ってみた -->
 <h2 id="s15">計算ツールを使う</h2>
 <p>図を見ながら数値を入れるほうが、取り違えは少なくなります。<a href="https://sankakuhi.hibitool.com/">三角比メーカー</a>は、直角三角形の図の辺と角に、わかっている数値を2つ入れるだけで、残りの辺・角度と sin・cos・tan を出します。√ や分数のままの答えも出せます。0〜180°の値は<a href="https://sankakuhi.hibitool.com/table/">三角比の表</a>にまとめています。</p>
 <h2 id="s16">まとめ</h2>
